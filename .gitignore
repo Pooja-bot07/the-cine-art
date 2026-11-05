@@ -1,0 +1,48 @@
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+node_modules
+dist
+dist-ssr
+*.local
+
+# Editor directories and files
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Python cache
+__pycache__/
+*.py[cod]
+# Local image-processing scripts and preview files
+extract_portrait.py
+inspect_logo.py
+inspect_portrait.py
+portrait-checker-preview.jpg
+portrait-cleaner-preview.png
+portrait-colour-analysis.png
+portrait-extraction-preview.png
+portrait-trace.svg
+typography-exclusion-mask.png
+
+# Local videos hosted on Cloudinary
+public/videos/
+
+# Generated optimized image copies
+optimized-images/
