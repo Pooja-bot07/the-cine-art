@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { AnimatePresence, motion } from 'framer-motion'
+import { getCloudinaryImageUrl } from '../../utils/cloudinary'
 
 const basePath = '/images/portfolio/Wedding'
 
@@ -195,8 +196,7 @@ export default function BridesGalleryPage() {
               className="group relative aspect-[4/5] overflow-hidden bg-black text-left"
             >
               <img
-                src={`${basePath}/${brideId}/${photo}`}
-                alt={`${gallery.title} bridal photograph ${index + 1} by The Cine Art`}
+src={getCloudinaryImageUrl(`${basePath}/${brideId}/${photo}`)}                alt={`${gallery.title} bridal photograph ${index + 1} by The Cine Art`}
                 loading="lazy"
                 decoding="async"
                 className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
@@ -255,7 +255,7 @@ export default function BridesGalleryPage() {
             </button>
 
             <img
-              src={selectedImage}
+              src={getCloudinaryImageUrl(selectedImage)}
               alt={`${gallery.title} bridal photograph ${selectedIndex + 1} of ${gallery.photos.length}`}
               onClick={(event) => event.stopPropagation()}
               className="max-h-[85vh] max-w-[85vw] object-contain"

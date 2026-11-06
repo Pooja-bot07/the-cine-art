@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { AnimatePresence, motion } from 'framer-motion'
+import { getCloudinaryImageUrl } from '../../utils/cloudinary'
 
 type EngagementGallery = {
   title: string
@@ -130,8 +131,7 @@ export default function EngagementGalleryPage() {
 
   return (
     <>
-      <section
-        className="min-h-screen bg-[#182219] px-5 pb-24 pt-48 text-[#f5f2ed] md:px-10 md:pt-52"
+      <section className="min-h-screen bg-[#182219] px-5 pb-24 pt-48 text-[#f5f2ed] md:px-10 md:pt-52"
         aria-labelledby="engagement-gallery-heading"
       >
         <div className="mx-auto max-w-7xl">
@@ -183,7 +183,7 @@ export default function EngagementGalleryPage() {
                 }}
               >
                 <img
-                  src={`${basePath}/${gallery.folder}/${photo}`}
+                  src={getCloudinaryImageUrl(`${basePath}/${gallery.folder}/${photo}`)}
                   alt={`${gallery.title} engagement photograph ${index + 1}`}
                   loading="lazy"
                   decoding="async"
@@ -249,7 +249,7 @@ export default function EngagementGalleryPage() {
 
             <motion.img
               key={selectedImage}
-              src={selectedImage}
+              src={getCloudinaryImageUrl(selectedImage)}
               alt={`${gallery.title} engagement photograph ${(selectedIndex ?? 0) + 1}`}
               decoding="async"
               className="max-h-[85vh] max-w-[85vw] object-contain"
@@ -267,8 +267,7 @@ export default function EngagementGalleryPage() {
                 event.stopPropagation()
                 showNext()
               }}
-              className="absolute right-3 z-20 px-3 py-4 text-3xl text-white transition hover:text-[#e0d3b9] md:right-8 md:text-4xl"
-            >
+className="absolute right-3 z-20 px-3 py-4 text-3xl text-white transition hover:text-[#e0d3b9] md:right-8 md:text-4xl" >
               ›
             </button>
 

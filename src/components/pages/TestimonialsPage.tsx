@@ -1,9 +1,9 @@
-
 import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react'
 import { Link } from 'react-router-dom'
 import { AnimatePresence, motion } from 'framer-motion'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
+import { getCloudinaryImageUrl } from '../../utils/cloudinary'
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -158,16 +158,16 @@ function TestimonialAvatar({
 
       {item.image && (
         <img
-          src={item.image}
-          alt=""
-          aria-hidden="true"
-          className="absolute inset-0 h-full w-full object-cover"
-          loading="lazy"
-          decoding="async"
-          onError={(event) => {
-            event.currentTarget.style.display = 'none'
-          }}
-        />
+  src={getCloudinaryImageUrl(item.image)}
+  alt=""
+  aria-hidden="true"
+  className="absolute inset-0 h-full w-full object-cover"
+  loading="lazy"
+  decoding="async"
+  onError={(event) => {
+    event.currentTarget.style.display = 'none'
+  }}
+/>
       )}
     </div>
   )

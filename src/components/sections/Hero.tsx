@@ -1,5 +1,6 @@
 import { useLayoutEffect, useRef } from 'react'
 import gsap from 'gsap'
+import { getCloudinaryImageUrl } from '../../utils/cloudinary'
 
 interface HeroProps {
   introComplete: boolean
@@ -276,7 +277,7 @@ className="flex h-screen flex-col justify-start overflow-hidden bg-[#182219] px-
                   }`}
                 >
                   <img
-                    src={slide.image}
+                    src={getCloudinaryImageUrl(slide.image)}
                     alt={group === 0 ? slide.alt : ''}
                     className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
                     loading={index < 3 ? 'eager' : 'lazy'}

@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { AnimatePresence, motion } from 'framer-motion'
+import { getCloudinaryImageUrl } from '../../utils/cloudinary'
 
 type ModelGalleryData = {
   tagline: string
@@ -171,7 +172,9 @@ export default function ModelGalleryPage() {
                 }}
               >
                 <img
-                  src={getImagePath(photo)}
+                  src={getCloudinaryImageUrl(
+  `/images/portfolio/model/${folder}/${photo}`,
+)}
                   alt={`${gallery.tagline} - photograph ${index + 1}`}
                   loading="lazy"
                   decoding="async"
@@ -244,7 +247,7 @@ export default function ModelGalleryPage() {
             </button>
 
             <img
-              src={selectedImage}
+              src={getCloudinaryImageUrl(selectedImage)}
               alt={`${gallery.tagline} - photograph ${(selectedIndex ?? 0) + 1}`}
               decoding="async"
               className="max-h-[85vh] max-w-[85vw] object-contain"

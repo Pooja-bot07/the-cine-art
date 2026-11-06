@@ -1,6 +1,7 @@
-import { useCallback, useEffect, useState } from 'react'
+﻿import { useCallback, useEffect, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { AnimatePresence, motion } from 'framer-motion'
+import { getCloudinaryImageUrl, getCloudinaryVideoUrl } from '../../utils/cloudinary'
 
 type GalleryData = {
   tagline: string
@@ -98,7 +99,7 @@ const galleryData: Record<string, GalleryData> = {
       'SaveInta.com_720065096_17957190711134890_4576996707510867126_n.jpg',
       'SaveInta.com_720486773_17957190693134890_1847256233216476711_n.jpg',
       'SaveInta.com_720509323_17957190684134890_4261878008791457227_n.jpg',
-      'SaveInta.com_721152245_17957190594134890_2292898788971679291_n.jpg',
+
       'SaveInta.com_721817615_17957190720134890_1547102086244501396_n.jpg',
     ],
   },
@@ -308,7 +309,7 @@ export default function PreWeddingGalleryPage() {
         <div className="mx-auto max-w-7xl">
           <div className="mb-14 text-center">
             <p className="mb-5 text-xs tracking-[0.45em] text-[#e0d3b9]">
-              THE CINE ART · PRE-WEDDING
+              THE CINE ART Â· PRE-WEDDING
             </p>
 
             <h1
@@ -323,7 +324,7 @@ export default function PreWeddingGalleryPage() {
             <p className="text-xs tracking-[0.25em] text-[#e0d3b9]/80">
               {gallery.photos.length} PHOTOGRAPHS
               {gallery.videos?.length
-                ? ` · ${gallery.videos.length} FILMS`
+                ? ` Â· ${gallery.videos.length} FILMS`
                 : ''}
             </p>
           </div>
@@ -349,7 +350,7 @@ export default function PreWeddingGalleryPage() {
                 }}
               >
                 <img
-                  src={`${basePath}/${folder}/${photo}`}
+                  src={getCloudinaryImageUrl(`${basePath}/${folder}/${photo}`)}
                   alt={`${gallery.tagline} pre-wedding photograph ${index + 1}`}
                   loading="lazy"
                   decoding="async"
@@ -377,7 +378,7 @@ export default function PreWeddingGalleryPage() {
                 }}
               >
                 <video
-                  src={`${basePath}/${folder}/${video}`}
+                  src={getCloudinaryVideoUrl(`${basePath}/${folder}/${video}`)}
                   controls
                   playsInline
                   preload="metadata"
@@ -418,46 +419,46 @@ export default function PreWeddingGalleryPage() {
             exit={{ opacity: 0 }}
             onClick={() => setSelectedIndex(null)}
           >
-            <button
-              type="button"
-              aria-label="Close image viewer"
-              onClick={() => setSelectedIndex(null)}
-              className="absolute right-6 top-6 z-20 text-3xl text-white transition hover:text-[#e0d3b9]"
-            >
-              ×
-            </button>
+          <button
+  type="button"
+  aria-label="Close image viewer"
+  onClick={() => setSelectedIndex(null)}
+  className="absolute right-6 top-6 z-20 text-3xl text-white transition hover:text-[#e0d3b9]"
+>
+  &times;
+</button>
 
-            <button
-              type="button"
-              aria-label="Previous image"
-              onClick={(event) => {
-                event.stopPropagation()
-                showPrevious()
-              }}
-              className="absolute left-3 z-20 px-3 py-4 text-3xl text-white transition hover:text-[#e0d3b9] md:left-8 md:text-4xl"
-            >
-              ‹
-            </button>
+          <button
+  type="button"
+  aria-label="Previous image"
+  onClick={(event) => {
+    event.stopPropagation()
+    showPrevious()
+  }}
+  className="absolute left-3 z-20 px-3 py-4 text-3xl text-white transition hover:text-[#e0d3b9] md:left-8 md:text-4xl"
+>
+  &lsaquo;
+</button>
 
             <img
-              src={selectedImage}
+              src={getCloudinaryImageUrl(selectedImage)}
               alt={`${gallery.tagline} pre-wedding photograph ${(selectedIndex ?? 0) + 1}`}
               decoding="async"
               className="max-h-[85vh] max-w-[85vw] object-contain"
               onClick={(event) => event.stopPropagation()}
             />
 
-            <button
-              type="button"
-              aria-label="Next image"
-              onClick={(event) => {
-                event.stopPropagation()
-                showNext()
-              }}
-              className="absolute right-3 z-20 px-3 py-4 text-3xl text-white transition hover:text-[#e0d3b9] md:right-8 md:text-4xl"
-            >
-              ›
-            </button>
+           <button
+  type="button"
+  aria-label="Next image"
+  onClick={(event) => {
+    event.stopPropagation()
+    showNext()
+  }}
+  className="absolute right-3 z-20 px-3 py-4 text-3xl text-white transition hover:text-[#e0d3b9] md:right-8 md:text-4xl"
+>
+  &rsaquo;
+</button>
 
             <p
               className="absolute bottom-5 text-xs tracking-[0.2em] text-white/80"
@@ -472,3 +473,4 @@ export default function PreWeddingGalleryPage() {
     </>
   )
 }
+

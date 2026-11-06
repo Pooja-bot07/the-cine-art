@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { AnimatePresence, motion } from 'framer-motion'
+import { getCloudinaryImageUrl } from '../../utils/cloudinary'
 
 const eventGalleries: Record<
   string,
@@ -98,21 +99,19 @@ export default function EventGalleryPage() {
         </h1>
 
         <Link
-          to="/portfolio/events"
-          aria-label="Back to events portfolio"
-          className="mt-6 border border-[#c4b99f] px-6 py-3 text-xs tracking-widest text-[#e0d3b9]"
-        >
-          BACK TO EVENTS
-        </Link>
+  to="/portfolio/events"
+  aria-label="Back to events portfolio"
+  className="relative z-10 inline-block cursor-pointer border border-[#e0d3b9] px-8 py-4 text-xs tracking-[0.2em] text-[#e0d3b9] transition duration-300 hover:bg-[#e0d3b9] hover:text-[#182219]"
+>
+  BACK TO EVENTS
+</Link>
       </section>
     )
   }
 
   return (
     <>
-      <section
-        className="min-h-screen bg-[#182219] px-5 pb-24 pt-48 text-[#f5f2ed] md:px-10 md:pt-52"
-        aria-labelledby="event-gallery-heading"
+      <section className="min-h-screen bg-[#182219] px-5 pb-24 pt-48 text-[#f5f2ed] md:px-10 md:pt-52"
       >
         <div className="mx-auto max-w-7xl">
 
@@ -162,7 +161,7 @@ export default function EventGalleryPage() {
                 }}
               >
                 <img
-                  src={`${basePath}/${photo}`}
+                  src={getCloudinaryImageUrl(`${basePath}/${photo}`)}
                   alt={`${gallery.name} - photograph ${index + 1}`}
                   loading="lazy"
                   decoding="async"
@@ -232,7 +231,7 @@ export default function EventGalleryPage() {
 
             {/* Selected Image */}
             <img
-              src={selectedImage}
+              src={getCloudinaryImageUrl(selectedImage)}
               alt={`${gallery.name} - photograph ${(selectedIndex ?? 0) + 1}`}
               decoding="async"
               className="max-h-[85vh] max-w-[85vw] object-contain"
@@ -247,8 +246,7 @@ export default function EventGalleryPage() {
                 event.stopPropagation()
                 showNext()
               }}
-              className="absolute right-3 z-20 px-3 py-4 text-3xl text-white transition hover:text-[#e0d3b9] md:right-8 md:text-4xl"
-            >
+className="absolute right-3 z-20 px-3 py-4 text-3xl text-white transition hover:text-[#e0d3b9] md:right-8 md:text-4xl"            >
               ›
             </button>
 

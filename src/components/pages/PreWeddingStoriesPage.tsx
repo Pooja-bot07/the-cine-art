@@ -1,6 +1,6 @@
-
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
+import { getCloudinaryImageUrl } from '../../utils/cloudinary'
 
 const couples = [
   {
@@ -129,7 +129,7 @@ function PreWeddingStoriesPage() {
                 `}
               >
                 <img
-                  src={couple.image}
+                  src={getCloudinaryImageUrl(couple.image)}
                   alt={`${couple.tagline} — pre-wedding photography by The Cine Art`}
                   loading={index < 3 ? 'eager' : 'lazy'}
                   decoding="async"

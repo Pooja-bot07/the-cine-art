@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { AnimatePresence, motion } from 'framer-motion'
+import { getCloudinaryImageUrl } from '../../utils/cloudinary'
 
 const basePath = '/images/portfolio/maternity'
 
@@ -110,7 +111,7 @@ export default function MaternityGalleryPage() {
                 }}
               >
                 <img
-                  src={`${basePath}/${photo}`}
+                  src={getCloudinaryImageUrl(`${basePath}/${photo}`)}
                   alt={`Maternity photograph ${index + 1} by The Cine Art`}
                   loading="lazy"
                   decoding="async"
@@ -175,7 +176,7 @@ export default function MaternityGalleryPage() {
             </button>
 
             <img
-              src={selectedImage}
+              src={getCloudinaryImageUrl(selectedImage)}
               alt={`Maternity photograph ${(selectedIndex ?? 0) + 1} by The Cine Art`}
               decoding="async"
               className="max-h-[85vh] max-w-[85vw] object-contain"

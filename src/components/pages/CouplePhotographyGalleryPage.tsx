@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { AnimatePresence, motion } from 'framer-motion'
+import { getCloudinaryImageUrl } from '../../utils/cloudinary'
 
 const basePath = '/images/portfolio/Couple_photos/N&S'
 
@@ -59,8 +60,7 @@ export default function CouplePhotographyGalleryPage() {
   return (
     <>
       <section
-        className="min-h-screen bg-[#182219] px-5 pb-24 pt-48 text-[#f5f2ed] md:px-8 md:pb-20 md:pt-40 lg:px-10 lg:pb-24 lg:pt-52"
-        aria-labelledby="couple-gallery-heading"
+className="min-h-screen bg-[#182219] px-5 pb-24 pt-48 text-[#f5f2ed] md:px-8 md:pb-20 md:pt-40 lg:px-10 lg:pb-24 lg:pt-52"        aria-labelledby="couple-gallery-heading"
       >
         <div className="mx-auto max-w-7xl">
           <div className="mb-14 text-center md:mb-12 lg:mb-14">
@@ -96,18 +96,17 @@ export default function CouplePhotographyGalleryPage() {
                 onClick={() => setSelectedIndex(index)}
                 aria-label={`Open N&S couple photograph ${index + 1} of ${photos.length}`}
                 aria-haspopup="dialog"
-                className="group relative aspect-[4/5] w-full cursor-pointer overflow-hidden bg-[#263329] text-left"
-                initial={{ opacity: 0, y: 35 }}
+className="group relative aspect-[4/5] w-full cursor-pointer overflow-hidden bg-[#263329] text-left"                initial={{ opacity: 0, y: 35 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.2 }}
                 transition={{
                   duration: 0.5,
                   delay: (index % 3) * 0.12,
                   ease: 'easeOut',
-                }}
-              >
+                }}>
+
                 <img
-                  src={`${basePath}/${photo}`}
+                  src={getCloudinaryImageUrl(`${basePath}/${photo}`)}
                   alt={`N&S couple photography - photograph ${index + 1}`}
                   loading="lazy"
                   decoding="async"
@@ -173,7 +172,7 @@ export default function CouplePhotographyGalleryPage() {
 
             <motion.img
               key={selectedImage}
-              src={selectedImage}
+              src={getCloudinaryImageUrl(selectedImage)}
               alt={`N&S couple photography - photograph ${(selectedIndex ?? 0) + 1}`}
               decoding="async"
               className="max-h-[85vh] max-w-[85vw] object-contain md:max-h-[80vh] md:max-w-[78vw] lg:max-h-[85vh] lg:max-w-[85vw]"
@@ -191,8 +190,7 @@ export default function CouplePhotographyGalleryPage() {
                 event.stopPropagation()
                 showNext()
               }}
-              className="absolute right-3 z-20 px-3 py-4 text-3xl text-white transition hover:text-[#e0d3b9] md:right-6 md:text-4xl lg:right-8"
-            >
+className="absolute right-3 z-20 px-3 py-4 text-3xl text-white transition hover:text-[#e0d3b9] md:right-6 md:text-4xl lg:right-8"            >
               ›
             </button>
 

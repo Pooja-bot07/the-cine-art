@@ -1,6 +1,6 @@
-
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
+import { getCloudinaryImageUrl } from '../../utils/cloudinary'
 
 const engagementStories = [
   {
@@ -74,7 +74,7 @@ export default function EngagementStoriesPage() {
                 `}
               >
                 <img
-                  src={story.image}
+                  src={getCloudinaryImageUrl(story.image)}
                   alt={`${story.title} engagement photography by The Cine Art`}
                   loading="lazy"
                   decoding="async"

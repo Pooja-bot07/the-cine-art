@@ -1,6 +1,7 @@
-import { useCallback, useEffect, useState } from 'react'
+﻿import { useCallback, useEffect, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { AnimatePresence, motion } from 'framer-motion'
+import { getCloudinaryImageUrl } from '../../utils/cloudinary'
 
 type WeddingGallery = {
   name: string
@@ -57,7 +58,7 @@ const weddingGalleries: Record<string, WeddingGallery> = {
     folder: 'C&P',
     photos: [
       'img1.jpg',
-      'img2 (2).jpg',
+      'img2.jpg',
       'img3.jpg',
       'img4.jpg',
       'img5.jpg',
@@ -222,7 +223,7 @@ export default function WeddingGalleryPage() {
         <div className="mx-auto max-w-7xl">
           <div className="mb-14 text-center">
             <p className="mb-5 text-xs tracking-[0.45em] text-[#e0d3b9]">
-              THE CINE ART · WEDDING STORY
+              THE CINE ART Â· WEDDING STORY
             </p>
 
             <h1
@@ -260,7 +261,7 @@ export default function WeddingGalleryPage() {
                 }}
               >
                 <img
-                  src={`${basePath}/${gallery.folder}/${photo}`}
+                  src={getCloudinaryImageUrl(`${basePath}/${gallery.folder}/${photo}`)}
                   alt={`${gallery.name} wedding photograph ${index + 1}`}
                   loading="lazy"
                   decoding="async"
@@ -309,7 +310,7 @@ export default function WeddingGalleryPage() {
               onClick={() => setSelectedIndex(null)}
               className="absolute right-6 top-6 z-20 text-3xl text-white transition hover:text-[#e0d3b9]"
             >
-              ×
+              Ã—
             </button>
 
             <button
@@ -321,11 +322,11 @@ export default function WeddingGalleryPage() {
               }}
               className="absolute left-3 z-20 px-3 py-4 text-3xl text-white transition hover:text-[#e0d3b9] md:left-8 md:text-4xl"
             >
-              ‹
+              â€¹
             </button>
 
             <img
-              src={selectedImage}
+              src={getCloudinaryImageUrl(selectedImage)}
               alt={`${gallery.name} wedding photograph ${(selectedIndex ?? 0) + 1}`}
               decoding="async"
               className="max-h-[85vh] max-w-[85vw] object-contain"
@@ -341,7 +342,7 @@ export default function WeddingGalleryPage() {
               }}
               className="absolute right-3 z-20 px-3 py-4 text-3xl text-white transition hover:text-[#e0d3b9] md:right-8 md:text-4xl"
             >
-              ›
+              â€º
             </button>
 
             <p

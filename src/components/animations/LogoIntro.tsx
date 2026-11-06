@@ -106,7 +106,7 @@ export default function LogoIntro({ onComplete }: LogoIntroProps) {
     >
       <img
         ref={logoRef}
-        src="/tca-logo.jpg"
+       src={`${import.meta.env.BASE_URL}tca-logo.jpg`}
         alt="TCA - The Cine Art"
         decoding="async"
         fetchPriority="high"

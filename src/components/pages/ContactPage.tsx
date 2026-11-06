@@ -1,8 +1,8 @@
-
 import { useLayoutEffect, useRef } from 'react'
 import { Link } from 'react-router-dom'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
+import { getCloudinaryImageUrl } from '../../utils/cloudinary'
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -591,12 +591,12 @@ Thank you.`
               }}
             >
               <img
-                src={img.src}
-                alt={img.alt}
-                loading="lazy"
-                decoding="async"
-                className="h-full w-full object-cover"
-              />
+  src={getCloudinaryImageUrl(img.src)}
+  alt={img.alt}
+  loading="lazy"
+  decoding="async"
+  className="h-full w-full object-cover"
+/>
             </div>
           ))}
         </div>
@@ -611,7 +611,7 @@ Thank you.`
               data-group={img.group}
             >
               <img
-                src={img.src}
+                src={getCloudinaryImageUrl(img.src)}
                 alt={img.alt}
                 loading="lazy"
                 decoding="async"

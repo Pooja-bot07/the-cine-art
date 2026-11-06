@@ -1,6 +1,6 @@
-
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
+import { getCloudinaryImageUrl } from '../../utils/cloudinary'
 
 const events = [
   {
@@ -72,8 +72,7 @@ function EventStoriesPage() {
                 `}
               >
                 <img
-                  src={event.image}
-                  alt={`${event.name} photography by The Cine Art`}
+src={getCloudinaryImageUrl(event.image)}                  alt={`${event.name} photography by The Cine Art`}
                   loading="lazy"
                   decoding="async"
                   className={`

@@ -1,4 +1,3 @@
-
 import {
   useLayoutEffect,
   useRef,
@@ -9,6 +8,7 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { AnimatePresence, motion } from "framer-motion";
 import { Link } from "react-router-dom";
+import { getCloudinaryImageUrl } from "../../utils/cloudinary";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -310,7 +310,7 @@ export default function AboutPage() {
               >
                 <div className="overflow-hidden rounded-sm border border-white/10 bg-[#263329] p-1.5 shadow-2xl md:p-2">
                   <img
-                    src={image.src}
+                    src={getCloudinaryImageUrl(image.src)}
                     alt={image.alt}
                     className="aspect-[4/5] w-full object-cover"
                     loading="eager"
@@ -324,7 +324,7 @@ export default function AboutPage() {
           <div className="about-final-image pointer-events-none absolute inset-0 z-40 flex items-center justify-center bg-[#182219] p-5 md:p-12">
             <div className="h-full w-full max-w-6xl overflow-hidden rounded-sm border border-white/10 p-2 shadow-2xl md:p-3">
               <img
-                src="/images/portfolio/Engagement/img.jpg"
+                src={getCloudinaryImageUrl("/images/portfolio/Engagement/img.jpg")}
                 alt="Cinematic engagement photography by The Cine Art"
                 className="h-full w-full object-cover"
                 loading="eager"
@@ -412,7 +412,7 @@ export default function AboutPage() {
                 <AnimatePresence mode="wait">
                   <motion.img
                     key={services[activeService].image}
-                    src={services[activeService].image}
+                    src={getCloudinaryImageUrl(services[activeService].image)}
                     alt={`${services[activeService].title} by The Cine Art in Pune and Maharashtra`}
                     initial={{
                       opacity: 0,

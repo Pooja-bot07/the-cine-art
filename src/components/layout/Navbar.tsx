@@ -135,7 +135,7 @@ export default function Navbar() {
           >
             <img
               id="navbar-logo"
-              src="/tca-logo.jpg"
+              src={`${import.meta.env.BASE_URL}tca-logo.jpg`}
               alt="TCA - The Cine Art"
               decoding="async"
               fetchPriority="high"
@@ -178,7 +178,7 @@ className={`fixed inset-0 z-[100] flex flex-col bg-[#182219] px-8 py-8 text-[#F5
             tabIndex={menuOpen ? undefined : -1}
           >
             <img
-              src="/tca-logo.jpg"
+              src={`${import.meta.env.BASE_URL}tca-logo.jpg`}
               alt="TCA - The Cine Art"
               loading="lazy"
               decoding="async"

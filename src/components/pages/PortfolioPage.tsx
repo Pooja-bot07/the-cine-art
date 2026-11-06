@@ -1,8 +1,8 @@
-
 import { useLayoutEffect, useRef } from 'react'
 import { Link } from 'react-router-dom'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
+import { getCloudinaryImageUrl } from '../../utils/cloudinary'
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -105,7 +105,7 @@ function PortfolioCard({
   return (
     <article className="portfolio-card group relative min-h-0 overflow-hidden bg-[#263329]">
       <img
-        src={category.image}
+        src={getCloudinaryImageUrl(category.image)}
         alt={category.alt}
         loading="lazy"
         decoding="async"
