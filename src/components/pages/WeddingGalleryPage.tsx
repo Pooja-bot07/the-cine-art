@@ -13,7 +13,7 @@ const basePath = '/images/portfolio/Couple_wedd'
 
 const weddingGalleries: Record<string, WeddingGallery> = {
   ad: {
-    name: 'A & D',
+    name: 'H & D',
     folder: 'A&D',
     photos: [
       'SaveInta.com_652674170_17944410765134890_5780001372552124940_n.jpg',
@@ -310,7 +310,7 @@ export default function WeddingGalleryPage() {
               onClick={() => setSelectedIndex(null)}
               className="absolute right-6 top-6 z-20 text-3xl text-white transition hover:text-[#e0d3b9]"
             >
-              Ã—
+              x
             </button>
 
             <button
@@ -322,7 +322,7 @@ export default function WeddingGalleryPage() {
               }}
               className="absolute left-3 z-20 px-3 py-4 text-3xl text-white transition hover:text-[#e0d3b9] md:left-8 md:text-4xl"
             >
-              â€¹
+              ‹
             </button>
 
             <img
@@ -342,7 +342,7 @@ export default function WeddingGalleryPage() {
               }}
               className="absolute right-3 z-20 px-3 py-4 text-3xl text-white transition hover:text-[#e0d3b9] md:right-8 md:text-4xl"
             >
-              â€º
+              ›
             </button>
 
             <p

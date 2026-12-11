@@ -9,7 +9,11 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { AnimatePresence, motion } from "framer-motion";
 import { Link } from "react-router-dom";
 import { getCloudinaryImageUrl } from "../../utils/cloudinary";
-
+import {
+  WhatsAppIcon,
+  InstagramIcon,
+  GmailIcon,
+} from '../ui/BrandIcons'
 gsap.registerPlugin(ScrollTrigger);
 
 const galleryImages = [
@@ -89,18 +93,13 @@ const services = [
     image:
       "/images/portfolio/event/M&H/SaveInta.com_612205249_17935828116134890_6892035177927514448_n.jpg",
   },
-  {
-    title: "Portrait Photography",
-    description:
-      "Thoughtfully composed portraits that express personality, confidence and individuality through natural expressions and creative lighting.",
-    image: "/images/portfolio/Couple_photos/im.jpg",
-  },
+
   {
     title: "Model Photography",
     description:
       "Creative model photoshoots for portfolios and personal projects, with an emphasis on expression, styling, composition and visual storytelling.",
     image:
-      "/images/portfolio/Wedding/bride_4/SaveInta.com_689222945_17952404910134890_3075026626041091547_n.jpg",
+      "/images/portfolio/model/New folder/SnapReels.Net_877579143_17978988369134890_2812739786334931385_n.jpg",
   },
 ];
 
@@ -502,11 +501,112 @@ export default function AboutPage() {
         </div>
       </section>
 
+
+      {/* WEDDING PACKAGE */}
+      <section
+        className="relative z-30 overflow-hidden bg-[#202D23] px-5 py-20 md:px-12 md:py-28"
+        aria-label="Wedding photography and cinematography package"
+      >
+        <div className="mx-auto max-w-7xl">
+          {/* SECTION INTRO */}
+          <div className="mb-14 text-center">
+            <p className="mb-5 text-[10px] tracking-[0.4em] text-[#C4B99F] md:text-xs">
+              YOUR STORY, BEAUTIFULLY CAPTURED
+            </p>
+
+            <h2 className="font-serif text-4xl leading-tight md:text-6xl lg:text-7xl">
+              Wedding <span className="italic text-[#C4B99F]">Package</span>
+            </h2>
+
+            <p className="mt-5 text-xs tracking-[0.3em] text-white/55 md:text-sm">
+              PHOTOGRAPHY & CINEMATOGRAPHY
+            </p>
+          </div>
+
+          {/* PACKAGE CONTENT */}
+          <div className="grid items-center gap-12 lg:grid-cols-2 lg:gap-20">
+            {/* WEDDING IMAGE */}
+            <div className="group relative overflow-hidden rounded-sm border border-white/10 p-2">
+              <div className="aspect-[4/5] overflow-hidden md:aspect-[5/4]">
+                <img
+                  src={getCloudinaryImageUrl(
+                    "/images/portfolio/Couple_wedd/A&S/img3.jpg"
+                  )}
+                  alt="Wedding couple captured by The Cine Art"
+                  className="h-full w-full object-cover transition-transform duration-1000 group-hover:scale-105"
+                  loading="lazy"
+                />
+              </div>
+
+              <div className="pointer-events-none absolute inset-2 bg-gradient-to-t from-black/50 via-transparent to-transparent" />
+
+              <p className="absolute bottom-7 left-7 text-[10px] tracking-[0.35em] text-white">
+                THE CINE ART — WEDDING STORIES
+              </p>
+            </div>
+
+            {/* PACKAGE DETAILS */}
+            <div>
+              <p className="mb-8 font-serif text-2xl italic text-[#C4B99F] md:text-3xl">
+                Every detail. Every emotion. Every timeless moment.
+              </p>
+
+              <ul className="space-y-5">
+                {[
+                  "Professional Wedding Shoot",
+                  "Creative Photography",
+                  "Cinematic Wedding Films",
+                  "Traditional Wedding Moments",
+                  "Couple Portraits",
+                  "Candid Moments",
+                  "Professional Photo & Video Editing",
+                ].map((item, index) => (
+                  <li
+                    key={item}
+                    className="flex items-center gap-4 border-b border-white/10 pb-4 text-sm text-white/75 md:text-base"
+                  >
+                    <span className="font-serif text-xs text-[#C4B99F]">
+                      {String(index + 1).padStart(2, "0")}
+                    </span>
+                    {item}
+                  </li>
+                ))}
+              </ul>
+
+              {/* PRICING NOTE */}
+              <p className="mt-8 max-w-lg text-xs leading-7 text-white/45 md:text-sm">
+                Final pricing depends on event duration, location, and
+                customized requirements.
+              </p>
+
+              {/* BOOKING CTA */}
+              <Link
+                to="/contact"
+                className="mt-9 inline-flex items-center gap-5 rounded-full bg-[#F5F2ED] px-8 py-4 text-xs font-medium tracking-widest text-[#182219] transition-all duration-300 hover:scale-[1.03] hover:bg-[#C4B99F]"
+              >
+                BOOK YOUR DATE
+                <span className="text-lg">↗</span>
+              </Link>
+
+              <p className="mt-8 font-serif text-lg italic text-[#C4B99F]">
+                Let's create something timeless together.
+              </p>
+
+              <p className="mt-6 text-[10px] tracking-[0.3em] text-white/40">
+                THE CINE ART
+              </p>
+              <p className="mt-2 text-xs tracking-wide text-white/55">
+                Capturing Moments. Creating Memories.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+
       {/* CLOSING NAVIGATION AND FOOTER */}
       <section className="relative z-30 w-full bg-[#182219]">
-
-        <div className="mx-auto grid max-w-7xl grid-cols-2 gap-4 px-5 py-16 md:gap-10 md:px-12 md:py-24">
-
+        <div className="mx-auto grid max-w-7xl grid-cols-2 gap-4 px-5 pt-16 pb-4 md:gap-10 md:px-12 md:pt-24 md:pb-5">
           {/* Previous Page - HOME */}
           <Link
             to="/"
@@ -552,65 +652,73 @@ export default function AboutPage() {
           </Link>
         </div>
 
-        {/* FOOTER */}
-        <footer className="border-t border-[#F5F2ED]/15 px-6 py-10 md:px-16 md:py-12 lg:px-24">
-  <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-6 text-center md:flex-row md:text-left">
+{/* COMPACT PREMIUM FOOTER */}
+<footer className="border-t border-[#C4B99F]/20 bg-[#182219] px-5 py-7 md:px-12 md:py-9">
+  <div className="mx-auto flex max-w-7xl flex-col items-center text-center">
 
-    <span className="font-['Cinzel_Decorative'] text-xs tracking-[0.2em] text-[#C4B99F]">
+    {/* BRAND */}
+    <h2 className="font-['Cinzel_Decorative'] text-lg tracking-[0.22em] text-[#C4B99F] md:text-xl">
       THE CINE ART
-    </span>
+    </h2>
 
-    <span className="text-[9px] tracking-[0.2em] text-[#F5F2ED]/40">
-      CAPTURING MOMENTS. CREATING MOTION.
-    </span>
+   <div className="mt-5 flex items-center justify-center gap-7 md:gap-8">
 
-    <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-3 text-[9px] uppercase tracking-[0.15em] text-[#F5F2ED]/60 md:gap-x-6">
-      <Link to="/" className="transition-colors hover:text-[#C4B99F]">
-        Home
-      </Link>
+  <a
+    href="https://wa.me/919022727438"
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label="WhatsApp"
+    className="transition-all duration-300 hover:-translate-y-1 hover:scale-110"
+  >
+    <WhatsAppIcon size={28} />
+  </a>
 
-      <Link to="/about" className="transition-colors hover:text-[#C4B99F]">
-        About
-      </Link>
+  <a
+    href="https://www.instagram.com/thecine_art_/"
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label="Instagram"
+    className="transition-all duration-300 hover:-translate-y-1 hover:scale-110"
+  >
+    <InstagramIcon size={28} />
+  </a>
 
-      <Link to="/portfolio" className="transition-colors hover:text-[#C4B99F]">
-        Portfolio
-      </Link>
+  <a
+    href="mailto:gana2000mamid@gmail.com"
+    aria-label="Email"
+    className="transition-all duration-300 hover:-translate-y-1 hover:scale-110"
+  >
+    <GmailIcon size={30} />
+  </a>
 
-      <Link to="/films" className="transition-colors hover:text-[#C4B99F]">
-        Films
-      </Link>
+</div>
 
-      <Link to="/testimonials" className="transition-colors hover:text-[#C4B99F]">
-        Testimonials
-      </Link>
-
-      <Link to="/contact" className="transition-colors hover:text-[#C4B99F]">
-        Contact
-      </Link>
-    </div>
-  </div>
-
-  <div className="mx-auto mt-8 flex max-w-7xl flex-col items-center justify-center gap-3 border-t border-[#F5F2ED]/10 pt-6 text-center md:flex-row md:justify-between">
-
-    <p className="text-[9px] tracking-[0.15em] text-[#F5F2ED]/30">
-      TCA © 2026 — ALL RIGHTS RESERVED
-    </p>
-
-    <a
-  href="https://pooja-bot07.github.io/pooja-portfolio/"
-  target="_blank"
-  rel="noopener noreferrer"
-  aria-label="Visit Pooja's portfolio"
-  className="text-[10px] font-bold uppercase tracking-[0.16em] text-[#F5F2ED]/65 transition-colors duration-300 hover:text-[#C4B99F] md:text-[11px]"
+{/* PRIVACY POLICY */}
+<Link
+  to="/privacy-policy"
+  className="mt-5 text-[9px] tracking-[0.18em] text-[#C4B99F]/70 transition-colors duration-300 hover:text-[#F5F2ED] md:text-[10px]"
 >
-  DESIGNED & DEVELOPED BY{' '}
-  <span className="font-extrabold text-[#C4B99F]">POOJA</span>
-</a>
+  PRIVACY POLICY
+</Link>
+
+{/* COPYRIGHT */}
+<p className="mt-4 text-[8px] tracking-[0.16em] text-[#F5F2ED]/40 md:text-[9px]">
+  TCA © 2026 — ALL RIGHTS RESERVED
+</p>
+
+
+    {/* DEVELOPER CREDIT */}
+    <a
+      href="https://pooja-bot07.github.io/pooja-portfolio/"
+      target="_blank"
+      rel="noopener noreferrer"
+      className="mt-3 text-[9px] font-semibold tracking-[0.13em] text-[#C4B99F]/75 transition-colors duration-300 hover:text-[#F5F2ED] md:text-[10px]"
+    >
+      DESIGNED &amp; DEVELOPED BY POOJA
+    </a>
 
   </div>
 </footer>
-
       </section>
     </main>
   );

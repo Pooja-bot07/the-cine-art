@@ -1,239 +1,139 @@
+
 import { useLayoutEffect, useRef } from 'react'
 import { Link } from 'react-router-dom'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { getCloudinaryImageUrl } from '../../utils/cloudinary'
+import {
+  WhatsAppIcon,
+  InstagramIcon,
+  GmailIcon,
+} from '../ui/BrandIcons'
 
 gsap.registerPlugin(ScrollTrigger)
 
 const contactImages = [
   {
-    src: '/images/portfolio/img.jpg',
+    src: '/images/portfolio/Couple_wedd/A&D/SaveInta.com_652799800_17944410756134890_1756352856635877132_n.jpg',
     alt: 'Wedding couple portrait',
-    position: 'left-top',
-    group: 1,
   },
   {
-    src: '/images/portfolio/img2.jpg',
-    alt: 'Bride portrait',
-    position: 'right-top',
-    group: 1,
+    src: '/images/portfolio/Engagement/A&S/SaveInta.com_708881770_17955685650134890_5726440086620618787_n.jpg',
+    alt: 'Engagement couple portrait',
+  },
+  { src: '/images/portfolio/img3.jpg', alt: 'Engagement celebration' },
+  { src: '/images/portfolio/img4.jpg', alt: 'Cinematic wedding moment' },
+  {
+    src: '/images/portfolio/Wedding/bride_6/SaveInta.com_657726630_17945492613134890_3133875894707972541_n.jpg',
+    alt: 'Bride photography',
+  },
+  { src: '/images/portfolio/img6.jpg', alt: 'Wedding details' },
+  { src: '/images/portfolio/img7.jpg', alt: 'Candid wedding moment' },
+  { src: '/images/portfolio/img8.jpg', alt: 'Wedding couple' },
+  {
+    src: '/images/portfolio/Pre-wedd/couple6/SaveInta.com_681299726_17950360989134890_5819202272205360609_n.jpg',
+    alt: 'Wedding couple portrait',
   },
   {
-    src: '/images/portfolio/img3.jpg',
-    alt: 'Wedding celebration',
-    position: 'left-bottom',
-    group: 1,
-  },
-  {
-    src: '/images/portfolio/img4.jpg',
-    alt: 'Cinematic wedding moment',
-    position: 'right-bottom',
-    group: 1,
-  },
-  {
-    src: '/images/portfolio/img5.jpg',
-    alt: 'Couple wedding photography',
-    position: 'left-top',
-    group: 2,
-  },
-  {
-    src: '/images/portfolio/img6.jpg',
-    alt: 'Wedding details',
-    position: 'right-top',
-    group: 2,
-  },
-  {
-    src: '/images/portfolio/img7.jpg',
-    alt: 'Candid wedding moment',
-    position: 'left-bottom',
-    group: 2,
-  },
-  {
-    src: '/images/portfolio/img8.jpg',
-    alt: 'Wedding couple',
-    position: 'right-bottom',
-    group: 2,
+    src: '/images/portfolio/Couple_photos/N&S/SaveInta.com_613653619_17936506080134890_4646350633505880456_n.jpg',
+    alt: 'Couple portrait',
   },
 ]
+
+const INSTAGRAM_URL = 'https://www.instagram.com/thecine_art_/'
 
 const ContactPage = () => {
   const pageRef = useRef<HTMLDivElement>(null)
   const imageSectionRef = useRef<HTMLElement>(null)
 
   useLayoutEffect(() => {
-    const mm = gsap.matchMedia()
-
     const ctx = gsap.context(() => {
-      // CONTACT SECTION ANIMATIONS
-
-      gsap.from('.contact-heading', {
-        y: 70,
+      // HERO INTRO
+      gsap.from('.contact-hero-content > *', {
+        y: 35,
         opacity: 0,
-        duration: 1.2,
+        duration: 1,
         stagger: 0.15,
         ease: 'power3.out',
       })
 
+      // CONTACT DETAILS
       gsap.from('.contact-detail', {
-        y: 30,
+        y: 25,
         opacity: 0,
-        duration: 0.9,
-        stagger: 0.12,
+        duration: 0.8,
+        stagger: 0.1,
+        delay: 0.2,
+        ease: 'power3.out',
+      })
+
+      // FORM FIELDS
+      gsap.from('.contact-form-field', {
+        y: 20,
+        opacity: 0,
+        duration: 0.75,
+        stagger: 0.08,
         delay: 0.3,
         ease: 'power3.out',
       })
 
-      gsap.from('.contact-form-field', {
-        y: 25,
-        opacity: 0,
-        duration: 0.8,
-        stagger: 0.12,
-        delay: 0.4,
-        ease: 'power3.out',
-      })
-
-      // IMAGE SECTION ANIMATION
-
+      // INSTAGRAM GALLERY ANIMATIONS
       const imageSection = imageSectionRef.current
 
       if (imageSection) {
-        // TABLET + DESKTOP IMAGE ANIMATION
+        const heading = imageSection.querySelector('.instagram-heading')
+        const images = imageSection.querySelectorAll(
+          '.instagram-gallery-image'
+        )
+        const follow = imageSection.querySelector('.instagram-follow')
 
-        mm.add('(min-width: 768px)', () => {
-          const cards = gsap.utils.toArray<HTMLElement>(
-            imageSection.querySelectorAll('.memory-image')
-          )
-
-          const firstGroup = cards.filter(
-            (card) => card.dataset.group === '1'
-          )
-
-          const secondGroup = cards.filter(
-            (card) => card.dataset.group === '2'
-          )
-
-          gsap.set(cards, {
-            opacity: 0,
-            scale: 0.2,
-            y: 60,
-          })
-
-          const timeline = gsap.timeline({
-            scrollTrigger: {
-              trigger: imageSection,
-              start: 'top top',
-              end: '+=2200',
-              scrub: 1.2,
-              pin: true,
-              anticipatePin: 1,
-              invalidateOnRefresh: true,
-            },
-          })
-
-          // FIRST FOUR IMAGES APPEAR
-
-          timeline.to(
-            firstGroup,
-            {
-              opacity: 1,
-              scale: 1,
-              y: 0,
-              duration: 1,
-              stagger: 0.12,
-              ease: 'power2.out',
-            },
-            0.15
-          )
-
-          // FIRST GROUP DISAPPEARS
-
-          timeline.to(
-            firstGroup,
-            {
-              opacity: 0,
-              scale: 0.65,
-              y: -35,
-              duration: 0.6,
-              stagger: 0.05,
-              ease: 'power2.in',
-            },
-            1.1
-          )
-
-          // SECOND FOUR IMAGES APPEAR
-
-          timeline.to(
-            secondGroup,
-            {
-              opacity: 1,
-              scale: 1,
-              y: 0,
-              duration: 1,
-              stagger: 0.12,
-              ease: 'power2.out',
-            },
-            1.25
-          )
-
-          // SECOND GROUP DISAPPEARS
-
-          timeline.to(
-            secondGroup,
-            {
-              opacity: 0,
-              scale: 0.8,
-              duration: 0.5,
-            },
-            2.3
-          )
-
-          return () => {
-            timeline.scrollTrigger?.kill()
-            timeline.kill()
-          }
-        })
-
-        // MOBILE IMAGE ANIMATION — PRESERVED
-
-        mm.add('(max-width: 767px)', () => {
-          const cards = gsap.utils.toArray<HTMLElement>(
-            imageSection.querySelectorAll('.memory-image')
-          )
-
-          gsap.set(cards, {
-            opacity: 0,
-            scale: 0.6,
+        if (heading) {
+          gsap.from(heading.children, {
             y: 35,
-          })
-
-          const mobileTimeline = gsap.timeline({
+            opacity: 0,
+            duration: 0.9,
+            stagger: 0.15,
+            ease: 'power3.out',
             scrollTrigger: {
-              trigger: imageSection,
-              start: 'top 70%',
-              end: 'bottom 60%',
-              scrub: 1,
+              trigger: heading,
+              start: 'top 82%',
+              toggleActions: 'play none none reverse',
             },
           })
+        }
 
-          mobileTimeline.to(cards, {
-            opacity: 1,
-            scale: 1,
-            y: 0,
-            stagger: 0.12,
-            ease: 'power2.out',
-          })
-
-          return () => {
-            mobileTimeline.scrollTrigger?.kill()
-            mobileTimeline.kill()
-          }
+        gsap.from(images, {
+          y: 40,
+          opacity: 0,
+          scale: 0.97,
+          duration: 0.8,
+          stagger: 0.08,
+          ease: 'power3.out',
+          scrollTrigger: {
+            trigger: imageSection,
+            start: 'top 65%',
+            toggleActions: 'play none none reverse',
+          },
         })
+
+        if (follow) {
+          gsap.from(follow.children, {
+            y: 25,
+            opacity: 0,
+            duration: 0.9,
+            stagger: 0.15,
+            ease: 'power3.out',
+            scrollTrigger: {
+              trigger: follow,
+              start: 'top 85%',
+              toggleActions: 'play none none reverse',
+            },
+          })
+        }
       }
     }, pageRef)
 
     return () => {
-      mm.revert()
       ctx.revert()
     }
   }, [])
@@ -247,13 +147,10 @@ const ContactPage = () => {
     const name = formData.get('name')
     const email = formData.get('email')
     const phone = formData.get('phone')
-    const details = formData.get('details')
-
-    const subject = encodeURIComponent(
-      `Photography Enquiry from ${name}`
-    )
-
-    const body = encodeURIComponent(
+    const eventType = formData.get('eventType')
+    const eventDate = formData.get('eventDate') || 'Not decided yet'
+    const location = formData.get('location') || 'Not specified'
+    const message = encodeURIComponent(
       `Hello The Cine Art,
 
 I would like to enquire about your photography services.
@@ -261,103 +158,194 @@ I would like to enquire about your photography services.
 Name: ${name}
 Email: ${email}
 Phone: ${phone}
-
-Event Details:
-${details}
-
+Service: ${eventType}
+Event date: ${eventDate}
+Location: ${location}
 Thank you.`
     )
 
-    window.location.href = `mailto:poojamalusare22@gmail.com?subject=${subject}&body=${body}`
+    window.open(
+      `https://wa.me/919022727438?text=${message}`,
+      '_blank',
+      'noopener,noreferrer'
+    )
   }
 
   return (
     <main
       ref={pageRef}
-      className="w-full overflow-hidden bg-[#182219] text-[#F5F2ED]"
+      className="w-full overflow-x-clip bg-[#182219] text-[#F5F2ED]"
     >
-      {/* SECTION 01 — LET'S CONNECT */}
+      {/* ==========================================
+          SECTION 01 — STICKY CINEMATIC HERO
+          ========================================== */}
 
       <section
         aria-labelledby="contact-page-heading"
-        className="relative min-h-screen px-6 pb-20 pt-32 md:px-10 md:pb-20 md:pt-32 lg:px-24 lg:pb-28 lg:pt-40"
+        className="sticky top-0 z-0 flex h-[100svh] min-h-[560px] w-full items-center justify-center overflow-hidden"
       >
-        <div className="mx-auto max-w-7xl">
-          <div className="mb-12 md:mb-12 lg:mb-16">
-            <p className="contact-heading mb-5 text-[10px] tracking-[0.4em] text-[#C4B99F] md:text-xs">
-              06 — LET'S CONNECT
+        <img
+          src={getCloudinaryImageUrl(
+            '/images/portfolio/Pre-wedd/couple8/SaveInta.com_625773351_17938577871134890_1751544175449092412_n.jpg'
+          )}
+          alt="Cinematic photography by The Cine Art"
+          className="absolute inset-0 h-full w-full object-cover object-center"
+          loading="eager"
+          decoding="async"
+        />
+
+        <div className="absolute inset-0 bg-[#101610]/55" />
+        <div className="absolute inset-0 bg-gradient-to-b from-[#101610]/50 via-[#101610]/35 to-[#182219]/80" />
+        <div className="absolute inset-0 bg-gradient-to-r from-black/35 via-transparent to-black/35" />
+
+        <div className="contact-hero-content relative z-10 mx-auto flex w-full max-w-6xl flex-col items-center px-6 text-center">
+          <div className="mb-8 flex items-center justify-center gap-4">
+            <span className="h-px w-9 bg-[#C4B99F]" />
+
+            <p className="text-[9px] tracking-[0.4em] text-[#C4B99F] md:text-[10px]">
+              THE CINE ART
             </p>
 
-            <h1
-              id="contact-page-heading"
-              className="contact-heading max-w-4xl font-serif text-5xl leading-[1.05] tracking-tight md:text-6xl lg:text-8xl"
-            >
-              WE'D LOVE TO
-              <br />
-              HEAR YOUR
-              <span className="italic text-[#C4B99F]"> STORY.</span>
-            </h1>
+            <span className="h-px w-9 bg-[#C4B99F]" />
           </div>
 
-          <div className="grid grid-cols-1 gap-12 border-t border-[#F5F2ED]/20 pt-10 md:grid-cols-2 md:gap-10 md:pt-12 lg:gap-20 lg:pt-16">
-            {/* LEFT — CONTACT INFORMATION */}
+          <h1
+            id="contact-page-heading"
+            className="font-serif text-5xl font-normal leading-[1.05] tracking-[0.02em] sm:text-6xl md:text-7xl lg:text-8xl"
+          >
+            CONTACT US
+          </h1>
+
+          <p className="mt-7 max-w-2xl text-[9px] leading-7 tracking-[0.25em] text-[#F5F2ED]/85 sm:text-[10px] md:text-xs">
+            PHOTOGRAPHY &amp; CINEMATOGRAPHY
+            <span className="mx-2 text-[#C4B99F]">·</span>
+            PUNE
+            <span className="mx-2 text-[#C4B99F]">·</span>
+            MUMBAI
+            <span className="mx-2 text-[#C4B99F]">·</span>
+            MAHARASHTRA
+          </p>
+
+          <p className="mt-5 max-w-lg font-serif text-base italic leading-relaxed text-[#F5F2ED]/70 md:text-lg">
+            Every beautiful story begins with a conversation.
+          </p>
+
+          <div className="absolute top-[calc(100%+65px)] flex flex-col items-center gap-3 md:top-[calc(100%+75px)]">
+            <span className="text-[8px] tracking-[0.35em] text-[#F5F2ED]/60">
+              SCROLL TO CONNECT
+            </span>
+
+            <span className="h-10 w-px origin-top animate-pulse bg-[#C4B99F]/80" />
+          </div>
+        </div>
+
+        <div className="absolute bottom-8 left-6 right-6 flex items-center justify-between md:bottom-10 md:left-12 md:right-12 lg:left-20 lg:right-20">
+          <p className="text-[8px] tracking-[0.25em] text-[#F5F2ED]/55 md:text-[9px]">
+            CAPTURING STORIES THAT LAST
+          </p>
+
+          <p className="text-[8px] tracking-[0.25em] text-[#C4B99F] md:text-[9px]">
+            EST. THE CINE ART
+          </p>
+        </div>
+      </section>
+
+      {/* ==========================================
+          SECTION 02 — CONTACT DETAILS + ENQUIRY
+          Scrolls over the sticky hero.
+          ========================================== */}
+
+      <section
+        aria-label="Contact details and enquiry form"
+        className="relative z-20 w-full border-t border-[#C4B99F]/20 bg-[#182219] shadow-[0_-25px_70px_rgba(0,0,0,0.25)]"
+      >
+        <div className="mx-auto max-w-7xl px-6 pb-24 pt-16 md:px-10 md:pb-28 md:pt-20 lg:px-24 lg:pb-32 lg:pt-24">
+
+          {/* SECTION INTRO */}
+
+          <div className="mb-16 flex flex-col gap-5 border-b border-[#F5F2ED]/15 pb-10 md:mb-20 md:flex-row md:items-end md:justify-between">
+            <div>
+              <div className="mb-6 flex items-center gap-4">
+                <span className="h-px w-9 bg-[#C4B99F]" />
+
+                <p className="text-[9px] tracking-[0.4em] text-[#C4B99F]">
+                  LET'S BEGIN
+                </p>
+              </div>
+            </div>
+
+            <p className="max-w-sm text-sm leading-7 text-[#F5F2ED]/55 md:text-right">
+              Have a celebration, a special occasion or a story
+              you'd love us to capture? We'd love to hear from you.
+            </p>
+          </div>
+
+          {/* CONTACT + ENQUIRY */}
+
+          <div className="grid grid-cols-1 gap-16 md:grid-cols-[0.85fr_1.15fr] md:gap-14 lg:gap-24">
+
+            {/* LEFT — CONTACT DETAILS */}
 
             <div className="flex flex-col">
-              <p className="mb-8 text-[10px] tracking-[0.35em] text-[#C4B99F] md:mb-7 md:text-xs lg:mb-10">
-                GET IN TOUCH
+              <p className="contact-detail mb-8 text-[9px] tracking-[0.4em] text-[#C4B99F]">
+                01 / THE CONVERSATION
               </p>
 
-              <p className="mb-9 max-w-md font-serif text-xl leading-relaxed text-[#F5F2ED]/75 md:mb-8 md:text-xl lg:mb-12 lg:text-2xl">
-                Every beautiful story begins with a conversation.
-                Tell us what you have in mind, and let's create
-                something unforgettable together.
+              <h3 className="contact-detail max-w-md font-serif text-3xl leading-tight md:text-4xl lg:text-5xl">
+                Every story begins with
+                <span className="italic text-[#C4B99F]"> hello.</span>
+              </h3>
+
+              <p className="contact-detail mt-6 max-w-sm text-sm leading-8 text-[#F5F2ED]/55">
+                Whether you're planning a wedding, a celebration,
+                or a special portrait session, we'd love to hear
+                what you have in mind.
               </p>
 
-              <div className="space-y-0" aria-label="Contact details">
+              <div className="mt-12" aria-label="Contact details">
+
                 {/* PHONE */}
 
                 <a
                   href="tel:+919022727438"
                   aria-label="Call The Cine Art at +91 90227 27438"
-                  className="contact-detail group flex items-center justify-between border-t border-[#F5F2ED]/20 py-5 transition-colors hover:text-[#C4B99F] md:py-5 lg:py-6"
+                  className="contact-detail group flex items-center justify-between border-t border-[#F5F2ED]/20 py-6 transition-colors duration-300 hover:text-[#C4B99F]"
                 >
                   <div>
-                    <p className="mb-2 text-[9px] tracking-[0.25em] text-[#C4B99F]">
+                    <p className="mb-3 text-[9px] tracking-[0.3em] text-[#C4B99F]">
                       PHONE
                     </p>
-                    <p className="text-sm tracking-wide md:text-sm lg:text-base">
+
+                    <p className="text-sm tracking-wide md:text-base">
                       +91 90227 27438
                     </p>
                   </div>
 
-                  <span
-                    aria-hidden="true"
-                    className="text-xl transition-transform duration-300 group-hover:translate-x-2"
-                  >
+                  <span className="text-xl transition-transform duration-300 group-hover:translate-x-2">
                     ↗
                   </span>
                 </a>
 
-                {/* EMAIL */}
+                {/* WHATSAPP */}
 
                 <a
-                  href="mailto:poojamalusare22@gmail.com"
-                  aria-label="Email The Cine Art"
-                  className="contact-detail group flex items-center justify-between border-t border-[#F5F2ED]/20 py-5 transition-colors hover:text-[#C4B99F] md:py-5 lg:py-6"
+                  href="https://wa.me/919022727438"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Message The Cine Art on WhatsApp"
+                  className="contact-detail group flex items-center justify-between border-t border-[#F5F2ED]/20 py-6 transition-colors duration-300 hover:text-[#C4B99F]"
                 >
                   <div>
-                    <p className="mb-2 text-[9px] tracking-[0.25em] text-[#C4B99F]">
-                      EMAIL
+                    <p className="mb-3 text-[9px] tracking-[0.3em] text-[#C4B99F]">
+                      WHATSAPP
                     </p>
-                    <p className="break-all text-sm tracking-wide md:text-sm lg:text-base">
-                      poojamalusare22@gmail.com
+
+                    <p className="text-sm tracking-wide md:text-base">
+                      Let's talk about your story
                     </p>
                   </div>
 
-                  <span
-                    aria-hidden="true"
-                    className="text-xl transition-transform duration-300 group-hover:translate-x-2"
-                  >
+                  <span className="text-xl transition-transform duration-300 group-hover:translate-x-2">
                     ↗
                   </span>
                 </a>
@@ -365,152 +353,259 @@ Thank you.`
                 {/* INSTAGRAM */}
 
                 <a
-                  href="https://www.instagram.com/thecine_art_/"
+                  href={INSTAGRAM_URL}
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="Visit The Cine Art Instagram profile"
-                  className="contact-detail group flex items-center justify-between border-t border-[#F5F2ED]/20 py-5 transition-colors hover:text-[#C4B99F] md:py-5 lg:py-6"
+                  className="contact-detail group flex items-center justify-between border-t border-[#F5F2ED]/20 py-6 transition-colors duration-300 hover:text-[#C4B99F]"
                 >
                   <div>
-                    <p className="mb-2 text-[9px] tracking-[0.25em] text-[#C4B99F]">
+                    <p className="mb-3 text-[9px] tracking-[0.3em] text-[#C4B99F]">
                       INSTAGRAM
                     </p>
-                    <p className="text-sm tracking-wide md:text-sm lg:text-base">
+
+                    <p className="text-sm tracking-wide md:text-base">
                       @thecine_art_
                     </p>
                   </div>
 
-                  <span
-                    aria-hidden="true"
-                    className="text-xl transition-transform duration-300 group-hover:translate-x-2"
-                  >
+                  <span className="text-xl transition-transform duration-300 group-hover:translate-x-2">
+                    ↗
+                  </span>
+                </a>
+
+                {/* EMAIL */}
+
+                <a
+                  href="mailto:gana2000mamid@gmail.com"
+                  aria-label="Email The Cine Art"
+                  className="contact-detail group flex items-center justify-between border-t border-[#F5F2ED]/20 py-6 transition-colors duration-300 hover:text-[#C4B99F]"
+                >
+                  <div>
+                    <p className="mb-3 text-[9px] tracking-[0.3em] text-[#C4B99F]">
+                      EMAIL
+                    </p>
+
+                    <p className="break-all text-sm tracking-wide md:text-base">
+                      gana2000mamid@gmail.com
+                    </p>
+                  </div>
+
+                  <span className="text-xl transition-transform duration-300 group-hover:translate-x-2">
                     ↗
                   </span>
                 </a>
 
                 {/* LOCATION */}
 
-                <div className="contact-detail flex items-center justify-between border-y border-[#F5F2ED]/20 py-5 md:py-5 lg:py-6">
+                <div className="contact-detail flex items-center justify-between border-y border-[#F5F2ED]/20 py-6">
                   <div>
-                    <p className="mb-2 text-[9px] tracking-[0.25em] text-[#C4B99F]">
-                      LOCATION
+                    <p className="mb-3 text-[9px] tracking-[0.3em] text-[#C4B99F]">
+                      BASED IN
                     </p>
-                    <p className="text-sm tracking-wide md:text-sm lg:text-base">
-                      Pune, India — Available Worldwide
+
+                    <p className="text-sm tracking-wide md:text-base">
+                      Pune, Maharashtra, India
                     </p>
                   </div>
 
-                  <span
-                    aria-hidden="true"
-                    className="text-xl text-[#C4B99F]"
-                  >
-                    ✳
-                  </span>
+                  <span className="text-xl text-[#C4B99F]">✳</span>
                 </div>
               </div>
+
+              <p className="contact-detail mt-8 text-[9px] leading-6 tracking-[0.15em] text-[#F5F2ED]/40">
+                AVAILABLE FOR WEDDINGS, PORTRAITS,
+                CELEBRATIONS &amp; CINEMATIC STORIES.
+              </p>
             </div>
 
             {/* RIGHT — ENQUIRY FORM */}
 
-            <div>
-              <p className="mb-5 text-[10px] tracking-[0.35em] text-[#C4B99F] md:text-xs">
-                YOUR STORY STARTS HERE
-              </p>
+            <div className="relative md:border-l md:border-[#F5F2ED]/15 md:pl-10 lg:pl-16">
+              <div className="contact-form-field mb-10">
+                <p className="mb-5 text-[9px] tracking-[0.4em] text-[#C4B99F]">
+                  02 / YOUR STORY
+                </p>
 
-              <h2
-                id="contact-form-heading"
-                className="mb-8 font-serif text-4xl md:mb-8 md:text-4xl lg:mb-10 lg:text-5xl"
-              >
-                SEND AN
-                <span className="italic text-[#C4B99F]"> ENQUIRY.</span>
-              </h2>
+                <h3
+                  id="contact-form-heading"
+                  className="font-serif text-4xl leading-tight md:text-5xl"
+                >
+                  Tell us a little
+                  <br />
+                  <span className="italic text-[#C4B99F]">
+                    about it.
+                  </span>
+                </h3>
+
+                <p className="mt-5 text-sm leading-7 text-[#F5F2ED]/50">
+                  Share a few details below. We'll connect with
+                  you personally to take things forward.
+                </p>
+              </div>
 
               <form
                 onSubmit={handleSubmit}
                 aria-labelledby="contact-form-heading"
-                className="space-y-7 md:space-y-7 lg:space-y-9"
+                className="space-y-8 md:space-y-9"
               >
-                <div className="contact-form-field">
-                  <label
-                    htmlFor="contact-name"
-                    className="mb-3 block text-[9px] tracking-[0.2em] text-[#C4B99F]"
-                  >
-                    YOUR NAME
-                  </label>
 
-                  <input
-                    id="contact-name"
-                    type="text"
-                    name="name"
-                    placeholder="Enter your name"
-                    autoComplete="name"
-                    required
-                    className="w-full border-b border-[#F5F2ED]/30 bg-transparent pb-4 text-sm text-[#F5F2ED] outline-none transition-colors placeholder:text-[#F5F2ED]/35 focus:border-[#C4B99F]"
-                  />
+                {/* NAME + EMAIL */}
+
+                <div className="grid grid-cols-1 gap-8 sm:grid-cols-2">
+                  <div className="contact-form-field">
+                    <label
+                      htmlFor="contact-name"
+                      className="mb-3 block text-[9px] tracking-[0.25em] text-[#C4B99F]"
+                    >
+                      YOUR NAME *
+                    </label>
+
+                    <input
+                      id="contact-name"
+                      type="text"
+                      name="name"
+                      placeholder="Your full name"
+                      autoComplete="name"
+                      required
+                      className="w-full border-b border-[#F5F2ED]/25 bg-transparent pb-4 text-sm text-[#F5F2ED] outline-none transition-all duration-300 placeholder:text-[#F5F2ED]/30 focus:border-[#C4B99F] focus:pb-5"
+                    />
+                  </div>
+
+                  <div className="contact-form-field">
+                    <label
+                      htmlFor="contact-email"
+                      className="mb-3 block text-[9px] tracking-[0.25em] text-[#C4B99F]"
+                    >
+                      EMAIL ADDRESS *
+                    </label>
+
+                    <input
+                      id="contact-email"
+                      type="email"
+                      name="email"
+                      placeholder="Your email address"
+                      autoComplete="email"
+                      required
+                      className="w-full border-b border-[#F5F2ED]/25 bg-transparent pb-4 text-sm text-[#F5F2ED] outline-none transition-all duration-300 placeholder:text-[#F5F2ED]/30 focus:border-[#C4B99F] focus:pb-5"
+                    />
+                  </div>
                 </div>
 
-                <div className="contact-form-field">
-                  <label
-                    htmlFor="contact-email"
-                    className="mb-3 block text-[9px] tracking-[0.2em] text-[#C4B99F]"
-                  >
-                    EMAIL ADDRESS
-                  </label>
-
-                  <input
-                    id="contact-email"
-                    type="email"
-                    name="email"
-                    placeholder="Enter your email"
-                    autoComplete="email"
-                    required
-                    className="w-full border-b border-[#F5F2ED]/30 bg-transparent pb-4 text-sm text-[#F5F2ED] outline-none transition-colors placeholder:text-[#F5F2ED]/35 focus:border-[#C4B99F]"
-                  />
-                </div>
+                {/* PHONE */}
 
                 <div className="contact-form-field">
                   <label
                     htmlFor="contact-phone"
-                    className="mb-3 block text-[9px] tracking-[0.2em] text-[#C4B99F]"
+                    className="mb-3 block text-[9px] tracking-[0.25em] text-[#C4B99F]"
                   >
-                    PHONE NUMBER
+                    PHONE NUMBER *
                   </label>
 
                   <input
                     id="contact-phone"
                     type="tel"
                     name="phone"
-                    placeholder="Enter your phone number"
+                    placeholder="Your contact number"
                     autoComplete="tel"
                     required
-                    className="w-full border-b border-[#F5F2ED]/30 bg-transparent pb-4 text-sm text-[#F5F2ED] outline-none transition-colors placeholder:text-[#F5F2ED]/35 focus:border-[#C4B99F]"
+                    className="w-full border-b border-[#F5F2ED]/25 bg-transparent pb-4 text-sm text-[#F5F2ED] outline-none transition-all duration-300 placeholder:text-[#F5F2ED]/30 focus:border-[#C4B99F] focus:pb-5"
                   />
                 </div>
+
+                {/* EVENT TYPE */}
 
                 <div className="contact-form-field">
                   <label
-                    htmlFor="contact-details"
-                    className="mb-3 block text-[9px] tracking-[0.2em] text-[#C4B99F]"
+                    htmlFor="contact-event-type"
+                    className="mb-3 block text-[9px] tracking-[0.25em] text-[#C4B99F]"
                   >
-                    EVENT DETAILS
+                    WHAT ARE YOU PLANNING? *
                   </label>
 
-                  <textarea
-                    id="contact-details"
-                    name="details"
-                    rows={4}
-                    placeholder="Tell us about your event, date and location..."
+                  <select
+                    id="contact-event-type"
+                    name="eventType"
                     required
-                    className="w-full resize-none border-b border-[#F5F2ED]/30 bg-transparent pb-4 text-sm text-[#F5F2ED] outline-none transition-colors placeholder:text-[#F5F2ED]/35 focus:border-[#C4B99F]"
-                  />
+                    defaultValue=""
+                    className="w-full cursor-pointer border-b border-[#F5F2ED]/25 bg-[#182219] pb-4 text-sm text-[#F5F2ED] outline-none transition-colors focus:border-[#C4B99F]"
+                  >
+                    <option value="" disabled>
+                      Select a service
+                    </option>
+                    <option value="Wedding photography">
+                      Wedding photography
+                    </option>
+                    <option value="Wedding cinematography">
+                      Wedding cinematography
+                    </option>
+                    <option value="Pre-wedding shoot">
+                      Pre-wedding shoot
+                    </option>
+                    <option value="Couple photography">
+                      Couple photography
+                    </option>
+                    <option value="Engagement">Engagement</option>
+                    <option value="Maternity">Maternity</option>
+                    <option value="Birthday or celebration">
+                      Birthday or celebration
+                    </option>
+                    <option value="Portrait or model portfolio">
+                      Portrait / Model portfolio
+                    </option>
+                    <option value="Other event">Other event</option>
+                  </select>
                 </div>
 
-                <div className="contact-form-field pt-3 md:pt-3 lg:pt-4">
+                {/* DATE + LOCATION */}
+
+                <div className="grid grid-cols-1 gap-8 sm:grid-cols-2">
+                  <div className="contact-form-field">
+                    <label
+                      htmlFor="contact-event-date"
+                      className="mb-3 block text-[9px] tracking-[0.25em] text-[#C4B99F]"
+                    >
+                      EVENT DATE
+                      <span className="ml-2 text-[#F5F2ED]/35">
+                        (OPTIONAL)
+                      </span>
+                    </label>
+
+                    <input
+                      id="contact-event-date"
+                      type="date"
+                      name="eventDate"
+                      className="w-full border-b border-[#F5F2ED]/25 bg-transparent pb-4 text-sm text-[#F5F2ED] outline-none transition-colors focus:border-[#C4B99F]"
+                    />
+                  </div>
+
+                  <div className="contact-form-field">
+                    <label
+                      htmlFor="contact-location"
+                      className="mb-3 block text-[9px] tracking-[0.25em] text-[#C4B99F]"
+                    >
+                      EVENT LOCATION
+                    </label>
+
+                    <input
+                      id="contact-location"
+                      type="text"
+                      name="location"
+                      placeholder="City / Venue"
+                      className="w-full border-b border-[#F5F2ED]/25 bg-transparent pb-4 text-sm text-[#F5F2ED] outline-none transition-colors placeholder:text-[#F5F2ED]/30 focus:border-[#C4B99F]"
+                    />
+                  </div>
+                </div>
+
+
+                {/* SUBMIT */}
+
+                <div className="contact-form-field pt-3">
                   <button
                     type="submit"
-                    className="group flex w-full items-center justify-between border border-[#C4B99F]/60 px-6 py-5 text-[10px] tracking-[0.3em] transition-all duration-500 hover:bg-[#C4B99F] hover:text-[#182219] md:w-full lg:w-auto lg:min-w-[250px]"
+                    className="group flex w-full items-center justify-between bg-[#C4B99F] px-7 py-5 text-[10px] font-medium tracking-[0.3em] text-[#182219] transition-all duration-500 hover:bg-[#F5F2ED] sm:w-auto sm:min-w-[260px]"
                   >
-                    SEND ENQUIRY
+                    <span>SEND YOUR ENQUIRY</span>
 
                     <span
                       aria-hidden="true"
@@ -519,6 +614,11 @@ Thank you.`
                       ↗
                     </span>
                   </button>
+
+                  <p className="mt-5 text-[9px] leading-6 tracking-[0.1em] text-[#F5F2ED]/35">
+                    YOUR DETAILS WILL OPEN IN WHATSAPP SO WE CAN
+                    CONNECT WITH YOU DIRECTLY.
+                  </p>
                 </div>
               </form>
             </div>
@@ -526,114 +626,105 @@ Thank you.`
         </div>
       </section>
 
-      {/* SECTION 02 — CAPTURE YOUR MOMENTS */}
+      {/* ==========================================
+          SECTION 03 — INSTAGRAM PHOTO GALLERY
+          ========================================== */}
 
       <section
         ref={imageSectionRef}
-        aria-labelledby="contact-moments-heading"
-        className="relative flex min-h-screen flex-col items-center justify-center overflow-hidden border-t border-[#F5F2ED]/10 bg-[#182219] px-5 py-24 md:h-screen md:min-h-0 md:py-0"
+        aria-labelledby="instagram-gallery-heading"
+        className="relative z-20 overflow-hidden border-t border-[#C4B99F]/20 bg-[#202D23] px-5 pt-24 pb-8 sm:px-8 md:px-12 md:pt-32 md:pb-10 lg:px-16"
       >
-        {/* CENTRAL TYPOGRAPHY */}
+        <div className="mx-auto max-w-[1500px]">
 
-        <div className="pointer-events-none relative z-10 text-center md:z-0 lg:z-10">
-          <p className="mb-6 text-[9px] tracking-[0.45em] text-[#C4B99F] md:mb-5 md:text-[10px] lg:mb-6 lg:text-xs">
-            THE ART OF PRESERVING MEMORIES
-          </p>
+          {/* INSTAGRAM HEADING */}
 
-          <h2
-            id="contact-moments-heading"
-            className="font-serif text-5xl leading-[1.05] tracking-tight md:text-6xl lg:text-8xl"
+          <div className="instagram-heading mb-12 text-center md:mb-16">
+            <p className="mb-5 text-[9px] tracking-[0.4em] text-[#C4B99F] md:text-[10px]">
+              THE CINE ART · VISUAL JOURNAL
+            </p>
+
+            <h2
+              id="instagram-gallery-heading"
+              className="font-serif text-3xl font-light tracking-[0.18em] text-[#C4B99F] sm:text-4xl md:text-6xl"
+            >
+              TCA INSTAGRAM
+            </h2>
+
+            <div className="mx-auto mt-7 h-px w-16 bg-[#C4B99F]/60" />
+          </div>
+
+          {/* INSTAGRAM IMAGE GRID */}
+
+          <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-5 lg:gap-5">
+            {contactImages.map((image, index) => (
+              <a
+                key={image.src}
+                href={INSTAGRAM_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`View ${image.alt} on Instagram`}
+                className="instagram-gallery-image group relative block aspect-[3/4] overflow-hidden bg-[#182219]"
+              >
+                <img
+                  src={getCloudinaryImageUrl(image.src)}
+                  alt={image.alt}
+                  loading="lazy"
+                  decoding="async"
+                  className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-110"
+                />
+
+                {/* HOVER OVERLAY */}
+
+                <div className="absolute inset-0 flex items-center justify-center bg-[#101610]/0 transition-all duration-500 group-hover:bg-[#101610]/45">
+                  <span className="flex h-11 w-11 translate-y-3 items-center justify-center rounded-full border border-white/70 text-white opacity-0 transition-all duration-500 group-hover:translate-y-0 group-hover:opacity-100">
+                    <InstagramIcon size={21} />
+                  </span>
+                </div>
+
+                {/* IMAGE NUMBER */}
+
+                <span className="absolute bottom-3 left-3 text-[8px] tracking-[0.2em] text-white/80">
+                  TCA / {String(index + 1).padStart(2, '0')}
+                </span>
+              </a>
+            ))}
+          </div>
+
+        </div>
+
+        {/* FOLLOW US — CENTERED ACROSS THE FULL SCREEN */}
+
+        <div className="instagram-follow relative left-1/2 mt-14 flex w-screen -translate-x-1/2 flex-col items-center justify-center px-4 text-center sm:mt-16 md:mt-20">
+          <a
+            href={INSTAGRAM_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="group flex w-full flex-col items-center"
           >
-            CAPTURE
-            <br />
-            YOUR
-            <br />
-            <span className="italic text-[#C4B99F]">MOMENTS.</span>
-          </h2>
+            <h3 className="whitespace-nowrap font-serif text-[clamp(14px,2.5vw,34px)] font-normal tracking-[0.16em] text-[#F5F2ED] transition-colors duration-300 group-hover:text-[#C4B99F]">
+              FOLLOW US ON INSTAGRAM
+            </h3>
 
-          <p className="mt-8 text-[9px] tracking-[0.3em] text-[#F5F2ED]/55 md:mt-6 md:text-[10px] lg:mt-8 lg:text-xs">
-            EVERY FRAME HOLDS A STORY
-          </p>
-        </div>
-
-        {/* FLOATING PHOTOGRAPHS — TABLET + DESKTOP */}
-
-        <div
-          className="pointer-events-none absolute inset-0 hidden md:block"
-          aria-label="Wedding and couple photography portfolio"
-        >
-          {contactImages.map((img, index) => (
-            <div
-              key={img.src}
-              data-group={img.group}
-              className={`memory-image absolute overflow-hidden shadow-2xl ${
-                index % 2 === 0
-                  ? 'z-20 lg:z-[5]'
-                  : 'z-30 lg:z-[6]'
-              } ${
-                img.position === 'left-top'
-                  ? 'left-[5%] top-[16%] lg:left-[8%] lg:top-[13%]'
-                  : img.position === 'left-bottom'
-                    ? 'bottom-[13%] left-[8%] lg:bottom-[12%] lg:left-[13%]'
-                    : img.position === 'right-top'
-                      ? 'right-[5%] top-[16%] lg:right-[8%] lg:top-[13%]'
-                      : 'bottom-[13%] right-[8%] lg:bottom-[12%] lg:right-[13%]'
-              }`}
-              style={{
-                width:
-                  index % 2 === 0
-                    ? 'clamp(125px, 17vw, 190px)'
-                    : 'clamp(145px, 19vw, 220px)',
-                height:
-                  index % 2 === 0
-                    ? 'clamp(165px, 22vw, 250px)'
-                    : 'clamp(185px, 24vw, 280px)',
-              }}
-            >
-              <img
-  src={getCloudinaryImageUrl(img.src)}
-  alt={img.alt}
-  loading="lazy"
-  decoding="async"
-  className="h-full w-full object-cover"
-/>
-            </div>
-          ))}
-        </div>
-
-        {/* MOBILE PHOTOGRAPHS */}
-
-        <div className="mt-16 grid w-full max-w-lg grid-cols-2 gap-4 md:hidden">
-          {contactImages.map((img) => (
-            <div
-              key={img.src}
-              className="memory-image aspect-[3/4] overflow-hidden"
-              data-group={img.group}
-            >
-              <img
-                src={getCloudinaryImageUrl(img.src)}
-                alt={img.alt}
-                loading="lazy"
-                decoding="async"
-                className="h-full w-full object-cover"
-              />
-            </div>
-          ))}
+            <p className="mt-4 font-serif text-sm italic tracking-wide text-[#C4B99F] transition-opacity duration-300 group-hover:opacity-70 sm:mt-5 sm:text-lg">
+              @thecine_art_
+            </p>
+          </a>
         </div>
       </section>
 
-      {/* BOTTOM NAVIGATION */}
+      {/* ==========================================
+          SECTION 04 — BOTTOM NAVIGATION + FOOTER
+          ========================================== */}
 
-      <section className="relative z-30 w-full bg-[#182219]">
+      <section className="relative z-20 w-full bg-[#182219]">
         <nav
           aria-label="Previous and home page navigation"
-          className="mx-auto grid max-w-7xl grid-cols-2 gap-4 px-5 py-12 md:gap-7 md:px-10 md:py-16 lg:gap-10 lg:px-12 lg:py-20"
-        >
+className="mx-auto grid max-w-7xl grid-cols-2 gap-4 px-5 pt-6 pb-2 md:gap-7 md:px-10 md:pt-8 md:pb-3 lg:gap-10 lg:px-12 lg:pt-10 lg:pb-4"          >
           <Link
             to="/testimonials"
             aria-label="Go to testimonials page"
-            className="group flex items-center gap-3 md:gap-4 lg:gap-5"
-          >
+            className="group flex items-center gap-3 md:gap-4 lg:gap-5">
             <span
               aria-hidden="true"
               className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-[#C4B99F]/50 text-lg text-[#C4B99F] transition-all duration-300 group-hover:bg-[#C4B99F] group-hover:text-[#182219]"
@@ -645,6 +736,7 @@ Thank you.`
               <p className="mb-2 text-[8px] tracking-[0.2em] text-[#C4B99F]/70 md:text-[9px] lg:text-[10px]">
                 PREVIOUS PAGE
               </p>
+
               <p className="font-serif text-sm tracking-wider md:text-lg lg:text-xl">
                 TESTIMONIALS
               </p>
@@ -660,6 +752,7 @@ Thank you.`
               <p className="mb-2 text-[8px] tracking-[0.2em] text-[#C4B99F]/70 md:text-[9px] lg:text-[10px]">
                 BACK TO
               </p>
+
               <p className="font-serif text-sm tracking-wider md:text-lg lg:text-xl">
                 HOME
               </p>
@@ -676,63 +769,65 @@ Thank you.`
 
         {/* FOOTER */}
 
-     <footer className="border-t border-[#F5F2ED]/15 px-6 py-10 md:px-16 md:py-12 lg:px-24">
-  <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-6 text-center md:flex-row md:text-left">
+        <footer className="border-t border-[#C4B99F]/20 bg-[#182219] px-5 py-7 md:px-12 md:py-9">
+          <div className="mx-auto flex max-w-7xl flex-col items-center text-center">
+            <h2 className="font-['Cinzel_Decorative'] text-lg tracking-[0.22em] text-[#C4B99F] md:text-xl">
+              THE CINE ART
+            </h2>
 
-    <span className="font-['Cinzel_Decorative'] text-xs tracking-[0.2em] text-[#C4B99F]">
-      THE CINE ART
-    </span>
+            <div className="mt-5 flex items-center justify-center gap-7 md:gap-8">
+              <a
+                href="https://wa.me/919022727438"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="WhatsApp"
+                className="transition-all duration-300 hover:-translate-y-1 hover:scale-110"
+              >
+                <WhatsAppIcon size={28} />
+              </a>
 
-    <span className="text-[9px] tracking-[0.2em] text-[#F5F2ED]/40">
-      CAPTURING MOMENTS. CREATING MOTION.
-    </span>
+              <a
+                href={INSTAGRAM_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Instagram"
+                className="transition-all duration-300 hover:-translate-y-1 hover:scale-110"
+              >
+                <InstagramIcon size={28} />
+              </a>
 
-    <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-3 text-[9px] uppercase tracking-[0.15em] text-[#F5F2ED]/60 md:gap-x-6">
-      <Link to="/" className="transition-colors hover:text-[#C4B99F]">
-        Home
-      </Link>
+              <a
+                href="mailto:gana2000mamid@gmail.com"
+                aria-label="Email"
+                className="transition-all duration-300 hover:-translate-y-1 hover:scale-110"
+              >
+                <GmailIcon size={30} />
+              </a>
+            </div>
 
-      <Link to="/about" className="transition-colors hover:text-[#C4B99F]">
-        About
-      </Link>
+            {/* PRIVACY POLICY */}
+            <a
+              href={`${import.meta.env.BASE_URL}privacy-policy`}
+              className="mt-5 text-[9px] tracking-[0.18em] text-[#C4B99F]/70 transition-colors duration-300 hover:text-[#F5F2ED] md:text-[10px]"
+            >
+              PRIVACY POLICY
+            </a>
 
-      <Link to="/portfolio" className="transition-colors hover:text-[#C4B99F]">
-        Portfolio
-      </Link>
+            {/* COPYRIGHT */}
+            <p className="mt-4 text-[8px] tracking-[0.16em] text-[#F5F2ED]/40 md:text-[9px]">
+              TCA © 2026 — ALL RIGHTS RESERVED
+            </p>
 
-      <Link to="/films" className="transition-colors hover:text-[#C4B99F]">
-        Films
-      </Link>
-
-      <Link to="/testimonials" className="transition-colors hover:text-[#C4B99F]">
-        Testimonials
-      </Link>
-
-      <Link to="/contact" className="transition-colors hover:text-[#C4B99F]">
-        Contact
-      </Link>
-    </div>
-  </div>
-
-  <div className="mx-auto mt-8 flex max-w-7xl flex-col items-center justify-center gap-3 border-t border-[#F5F2ED]/10 pt-6 text-center md:flex-row md:justify-between">
-
-    <p className="text-[9px] tracking-[0.15em] text-[#F5F2ED]/30">
-      TCA © 2026 — ALL RIGHTS RESERVED
-    </p>
-
-   <a
-  href="https://pooja-bot07.github.io/pooja-portfolio/"
-  target="_blank"
-  rel="noopener noreferrer"
-  aria-label="Visit Pooja's portfolio"
-  className="text-[10px] font-bold uppercase tracking-[0.16em] text-[#F5F2ED]/65 transition-colors duration-300 hover:text-[#C4B99F] md:text-[11px]"
->
-  DESIGNED & DEVELOPED BY{' '}
-  <span className="font-extrabold text-[#C4B99F]">POOJA</span>
-</a>
-
-  </div>
-</footer>   
+            <a
+              href="https://pooja-bot07.github.io/pooja-portfolio/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-3 text-[9px] font-semibold tracking-[0.13em] text-[#C4B99F]/75 transition-colors duration-300 hover:text-[#F5F2ED] md:text-[10px]"
+            >
+              DESIGNED &amp; DEVELOPED BY POOJA
+            </a>
+          </div>
+        </footer>
       </section>
     </main>
   )

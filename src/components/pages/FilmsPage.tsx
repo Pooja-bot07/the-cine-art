@@ -3,6 +3,11 @@ import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
+import {
+  WhatsAppIcon,
+  InstagramIcon,
+  GmailIcon,
+} from '../ui/BrandIcons'
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -486,33 +491,44 @@ function FilmsPage() {
     return () => mm.revert()
   }, [])
 
-  // GALLERY ENTRANCE ANIMATION — PRESERVED
+  // CINEMATIC GALLERY SCROLL ANIMATIONS
   useLayoutEffect(() => {
     const gallery = galleryRef.current
     if (!gallery) return
 
     const ctx = gsap.context(() => {
-      gsap.fromTo(
-        '.film-card',
-        {
-          y: 70,
-          opacity: 0,
-          clipPath: 'inset(12% 0 0 0)',
-        },
-        {
-          y: 0,
-          opacity: 1,
-          clipPath: 'inset(0% 0 0 0)',
-          duration: 1,
-          stagger: 0.12,
-          ease: 'power3.out',
-          scrollTrigger: {
-            trigger: gallery,
-            start: 'top 85%',
-            once: true,
-          },
-        }
+      const cards = gsap.utils.toArray<HTMLElement>(
+        gallery.querySelectorAll('.film-card')
       )
+
+      cards.forEach((card, index) => {
+        const direction = index % 2 === 0 ? -1 : 1
+
+        gsap.fromTo(
+          card,
+          {
+            y: 100,
+            scale: 0.78,
+            rotation: direction * 3,
+            opacity: 0,
+            clipPath: 'inset(12% 8% 0% 8%)',
+          },
+          {
+            y: 0,
+            scale: 1,
+            rotation: 0,
+            opacity: 1,
+            clipPath: 'inset(0% 0% 0% 0%)',
+            duration: 1.1,
+            ease: 'power3.out',
+            scrollTrigger: {
+              trigger: card,
+              start: 'top 88%',
+              toggleActions: 'play none none reverse',
+            },
+          }
+        )
+      })
     }, gallery)
 
     return () => ctx.revert()
@@ -544,7 +560,7 @@ function FilmsPage() {
       className="min-h-screen overflow-hidden bg-[#182219] text-[#f5f2ed]"
       aria-label="Cinematic films by The Cine Art"
     >
-      {/* HERO SECTION */}
+      {/* HERO SECTION — DESIGN PRESERVED */}
       <section
         ref={heroStageRef}
         aria-label="Stories in motion"
@@ -802,7 +818,7 @@ function FilmsPage() {
         </div>
       </nav>
 
-      {/* FILM GALLERY */}
+      {/* CINEMATIC FILM GALLERY */}
       <div
         id="films-gallery"
         ref={galleryRef}
@@ -829,8 +845,24 @@ function FilmsPage() {
                 setSelectedFilm(film)
               }
             }}
+            onMouseEnter={(event) => {
+              if (window.matchMedia('(hover: hover)').matches) {
+                const video = event.currentTarget.querySelector('video')
+
+                if (video) {
+                  video.play().catch(() => {})
+                }
+              }
+            }}
+            onMouseLeave={(event) => {
+              const video = event.currentTarget.querySelector('video')
+              if (video) {
+                video.pause()
+                video.currentTime = 0
+              } }}
           >
             <div className="relative aspect-[4/5] overflow-hidden sm:aspect-[3/4]">
+
               <video
                 src={film.video}
                 muted
@@ -838,17 +870,17 @@ function FilmsPage() {
                 preload="metadata"
                 aria-hidden="true"
                 tabIndex={-1}
-                className="h-full w-full object-cover transition-transform duration-1000 ease-out group-hover:scale-105"
+                className="h-full w-full object-cover transition-transform duration-1000 ease-out group-hover:scale-110"
               />
 
-              <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/10 to-black/10 transition-all duration-500 group-hover:from-black/95" />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/10 to-black/10 transition-all duration-700 group-hover:from-black/95" />
 
               <span className="absolute left-5 top-5 text-[9px] tracking-[0.25em] text-white/80">
                 FILM / {film.number}
               </span>
 
               <div className="absolute inset-0 flex items-center justify-center">
-                <div className="flex h-14 w-14 items-center justify-center rounded-full border border-white/70 bg-black/20 text-white backdrop-blur-sm transition-all duration-500 group-hover:scale-110 group-hover:bg-[#c4b99f] group-hover:text-[#182219] md:h-16 md:w-16">
+                <div className="flex h-14 w-14 items-center justify-center rounded-full border border-white/70 bg-black/20 text-white backdrop-blur-sm transition-all duration-500 group-hover:scale-125 group-hover:border-[#c4b99f] group-hover:bg-[#c4b99f] group-hover:text-[#182219] md:h-16 md:w-16">
                   <span className="ml-1 text-xl">▶</span>
                 </div>
               </div>
@@ -858,7 +890,7 @@ function FilmsPage() {
                   {film.category.toUpperCase()}
                 </p>
 
-                <h3 className="font-serif text-2xl text-white md:text-2xl lg:text-3xl">
+                <h3 className="font-serif text-2xl text-white transition-transform duration-500 group-hover:-translate-y-1 md:text-2xl lg:text-3xl">
                   {film.title}
                 </h3>
 
@@ -867,7 +899,7 @@ function FilmsPage() {
                     WATCH FILM
                   </span>
 
-                  <span className="text-lg text-[#c4b99f] transition-transform duration-300 group-hover:translate-x-1">
+                  <span className="text-lg text-[#c4b99f] transition-transform duration-300 group-hover:translate-x-2 group-hover:-translate-y-1">
                     ↗
                   </span>
                 </div>
@@ -888,7 +920,7 @@ function FilmsPage() {
 
         <h2 className="mx-auto max-w-3xl font-serif text-3xl leading-tight md:text-5xl lg:text-6xl">
           There Is More to
-          <span className="block mt-2 text-[#c4b99f] italic">
+          <span className="mt-2 block text-[#c4b99f] italic">
             Every Story.
           </span>
         </h2>
@@ -898,21 +930,21 @@ function FilmsPage() {
           and beautiful celebrations on our Instagram journey.
         </p>
 
-        <a
-          href="https://www.instagram.com/thecine_art_/"
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label="Explore more films on The Cine Art Instagram (opens in a new tab)"
-          className="group mt-9 inline-flex items-center gap-5 border border-[#c4b99f]/60 px-7 py-4 text-[9px] tracking-[0.25em] text-[#c4b99f] transition-all duration-500 hover:bg-[#c4b99f] hover:text-[#182219] md:px-9"
-        >
-          EXPLORE MORE ON INSTAGRAM
+<a
+  href="https://www.instagram.com/thecine_art_/"
+  target="_blank"
+  rel="noopener noreferrer"
+  aria-label="Visit The Cine Art on Instagram"
+  className="group mt-10 inline-flex flex-col items-center justify-center gap-5 transition-all duration-500 hover:-translate-y-2"
+>
+  <span className="text-sm font-medium tracking-[0.18em] text-[#F5F2ED] transition-colors duration-300 group-hover:text-[#C4B99F]">
+    @thecine_art_
+  </span>
 
-          <span className="text-base transition-transform duration-300 group-hover:translate-x-2">
-            ↗
-          </span>
-        </a>
-
-        <p className="mt-6 text-[8px] tracking-[0.3em] text-white/30">
+  <span className="inline-flex items-center justify-center rounded-[22px] shadow-[0_12px_35px_rgba(0,0,0,0.3)] transition-all duration-500 group-hover:scale-110 group-hover:shadow-[0_18px_45px_rgba(193,90,130,0.25)]">
+    <InstagramIcon size={88} />
+  </span>
+</a> <p className="mt-6 text-[8px] tracking-[0.3em] text-white/30">
           FOLLOW THE JOURNEY · THE CINE ART
         </p>
       </section>
@@ -973,8 +1005,7 @@ function FilmsPage() {
         aria-label="Page navigation and footer"
       >
         {/* Previous / Next Page */}
-        <div className="mx-auto grid max-w-7xl grid-cols-2 gap-4 px-5 py-12 md:gap-8 md:px-10 md:py-16 lg:gap-10 lg:px-12 lg:py-20">
-
+<div className="mx-auto grid max-w-7xl grid-cols-2 gap-4 px-5 pt-12 pb-3 md:gap-8 md:px-10 md:pt-16 md:pb-4 lg:gap-10 lg:px-12 lg:pt-20 lg:pb-5">
           {/* Previous: Portfolio */}
           <Link
             to="/portfolio"
@@ -992,8 +1023,7 @@ function FilmsPage() {
           </Link>
 
           {/* Next: Testimonials */}
-          <Link
-            to="/testimonials"
+          <Link to="/testimonials"
             aria-label="Continue to testimonials"
             className="group border-t border-[#F5F2ED]/20 py-5 text-right text-[#C4B99F] transition-colors duration-500 hover:border-[#C4B99F]"
           >
@@ -1007,65 +1037,70 @@ function FilmsPage() {
             </span>
           </Link>
         </div>
+        {/* COMPACT PREMIUM FOOTER */}
+        <footer className="border-t border-[#C4B99F]/20 bg-[#182219] px-5 py-7 md:px-12 md:py-9">
+          <div className="mx-auto flex max-w-7xl flex-col items-center text-center">
 
-        {/* FULL FOOTER */}
-      <footer className="border-t border-[#F5F2ED]/15 px-6 py-10 md:px-16 md:py-12 lg:px-24">
-  <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-6 text-center md:flex-row md:text-left">
+            {/* BRAND */}
+            <h2 className="font-['Cinzel_Decorative'] text-lg tracking-[0.22em] text-[#C4B99F] md:text-xl">
+              THE CINE ART
+            </h2>
 
-    <span className="font-['Cinzel_Decorative'] text-xs tracking-[0.2em] text-[#C4B99F]">
-      THE CINE ART
-    </span>
+            <div className="mt-5 flex items-center justify-center gap-7 md:gap-8">
 
-    <span className="text-[9px] tracking-[0.2em] text-[#F5F2ED]/40">
-      CAPTURING MOMENTS. CREATING MOTION.
-    </span>
+              <a
+                href="https://wa.me/919022727438"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="WhatsApp"
+                className="transition-all duration-300 hover:-translate-y-1 hover:scale-110"
+              >
+                <WhatsAppIcon size={28} />
+              </a>
 
-    <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-3 text-[9px] uppercase tracking-[0.15em] text-[#F5F2ED]/60 md:gap-x-6">
-      <Link to="/" className="transition-colors hover:text-[#C4B99F]">
-        Home
-      </Link>
+              <a
+                href="https://www.instagram.com/thecine_art_/"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Instagram"
+                className="transition-all duration-300 hover:-translate-y-1 hover:scale-110"
+              >
+                <InstagramIcon size={28} />
+              </a>
 
-      <Link to="/about" className="transition-colors hover:text-[#C4B99F]">
-        About
-      </Link>
+              <a
+                href="mailto:gana2000mamid@gmail.com"
+                aria-label="Email"
+                className="transition-all duration-300 hover:-translate-y-1 hover:scale-110"
+              >
+                <GmailIcon size={30} />
+              </a>
+            </div>
 
-      <Link to="/portfolio" className="transition-colors hover:text-[#C4B99F]">
-        Portfolio
-      </Link>
+            {/* PRIVACY POLICY */}
+            <a
+              href={`${import.meta.env.BASE_URL}privacy-policy`}
+              className="mt-5 text-[9px] tracking-[0.18em] text-[#C4B99F]/70 transition-colors duration-300 hover:text-[#F5F2ED] md:text-[10px]"
+            >
+              PRIVACY POLICY
+            </a>
 
-      <Link to="/films" className="transition-colors hover:text-[#C4B99F]">
-        Films
-      </Link>
+            {/* COPYRIGHT */}
+            <p className="mt-4 text-[8px] tracking-[0.16em] text-[#F5F2ED]/40 md:text-[9px]">
+              TCA © 2026 — ALL RIGHTS RESERVED
+            </p>
+            {/* DEVELOPER CREDIT */}
+            <a
+              href="https://pooja-bot07.github.io/pooja-portfolio/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-3 text-[9px] font-semibold tracking-[0.13em] text-[#C4B99F]/75 transition-colors duration-300 hover:text-[#F5F2ED] md:text-[10px]"
+            >
+              DESIGNED &amp; DEVELOPED BY POOJA
+            </a>
 
-      <Link to="/testimonials" className="transition-colors hover:text-[#C4B99F]">
-        Testimonials
-      </Link>
-
-      <Link to="/contact" className="transition-colors hover:text-[#C4B99F]">
-        Contact
-      </Link>
-    </div>
-  </div>
-
-  <div className="mx-auto mt-8 flex max-w-7xl flex-col items-center justify-center gap-3 border-t border-[#F5F2ED]/10 pt-6 text-center md:flex-row md:justify-between">
-
-    <p className="text-[9px] tracking-[0.15em] text-[#F5F2ED]/30">
-      TCA © 2026 — ALL RIGHTS RESERVED
-    </p>
-
-   <a
-  href="https://pooja-bot07.github.io/pooja-portfolio/"
-  target="_blank"
-  rel="noopener noreferrer"
-  aria-label="Visit Pooja's portfolio"
-  className="text-[10px] font-bold uppercase tracking-[0.16em] text-[#F5F2ED]/65 transition-colors duration-300 hover:text-[#C4B99F] md:text-[11px]"
->
-  DESIGNED & DEVELOPED BY{' '}
-  <span className="font-extrabold text-[#C4B99F]">POOJA</span>
-</a>
-
-  </div>
-</footer>  
+          </div>
+        </footer>
       </section>
     </section>
   )

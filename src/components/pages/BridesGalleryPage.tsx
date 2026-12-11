@@ -10,7 +10,7 @@ const brideGalleries: Record<
   { title: string; photos: string[] }
 > = {
   bride_1: {
-    title: 'BRIDE 01',
+    title: 'BRIDE',
     photos: [
       'SaveInta.com_554981251_17925051744134890_637525909780945677_n.jpg',
       'SaveInta.com_556086307_17925051783134890_7319610439935538450_n.jpg',

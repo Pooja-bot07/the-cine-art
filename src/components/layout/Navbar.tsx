@@ -2,6 +2,7 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 
+
 const InstagramIcon = ({ size = 22 }: { size?: number }) => (
   <svg
     xmlns="http://www.w3.org/2000/svg"
@@ -9,8 +10,8 @@ const InstagramIcon = ({ size = 22 }: { size?: number }) => (
     height={size}
     viewBox="0 0 24 24"
     fill="none"
-    stroke="currentColor"
-    strokeWidth="1.5"
+    stroke="url(#tca-instagram-gradient)"
+    strokeWidth="1.8"
     strokeLinecap="round"
     strokeLinejoin="round"
     className="block"
@@ -18,11 +19,34 @@ const InstagramIcon = ({ size = 22 }: { size?: number }) => (
     aria-hidden="true"
     focusable="false"
   >
+    <defs>
+      <linearGradient
+        id="tca-instagram-gradient"
+        x1="0%"
+        y1="100%"
+        x2="100%"
+        y2="0%"
+      >
+        <stop offset="0%" stopColor="#FEDA75" />
+        <stop offset="30%" stopColor="#FA7E1E" />
+        <stop offset="60%" stopColor="#D62976" />
+        <stop offset="85%" stopColor="#962FBF" />
+        <stop offset="100%" stopColor="#4F5BD5" />
+      </linearGradient>
+    </defs>
+
     <rect x="3" y="3" width="18" height="18" rx="5" />
     <circle cx="12" cy="12" r="4" />
-    <circle cx="17.5" cy="6.5" r="0.8" fill="currentColor" />
+    <circle
+      cx="17.5"
+      cy="6.5"
+      r="1"
+      fill="#D62976"
+      stroke="none"
+    />
   </svg>
 )
+
 
 export default function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false)

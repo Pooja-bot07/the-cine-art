@@ -1,11 +1,10 @@
-
+import FloatingWhatsApp from './components/ui/FloatingWhatsApp'
 import { lazy, Suspense, useCallback, useEffect, useState } from 'react'
 import { Routes, Route, useLocation } from 'react-router-dom'
-
+import CustomCursor from './components/CustomCursor'
 import LogoIntro from './components/animations/LogoIntro'
 import Navbar from './components/layout/Navbar'
 import Hero from './components/sections/Hero'
-
 // Lazy-loaded pages
 const PortfolioPage = lazy(() => import('./components/pages/PortfolioPage'))
 const WeddingStoriesPage = lazy(() => import('./components/pages/WeddingStoriesPage'))
@@ -26,6 +25,8 @@ const FilmsPage = lazy(() => import('./components/pages/FilmsPage'))
 const AboutPage = lazy(() => import('./components/pages/AboutPage'))
 const TestimonialsPage = lazy(() => import('./components/pages/TestimonialsPage'))
 const ContactPage = lazy(() => import('./components/pages/ContactPage'))
+const NotFoundPage = lazy(() => import('./components/pages/NotFoundPage'))
+const PrivacyPolicyPage = lazy(() => import('./components/pages/PrivacyPolicyPage'))
 
 // SEO information for each page
 const seoData: Record<string, { title: string; description: string }> = {
@@ -59,6 +60,11 @@ const seoData: Record<string, { title: string; description: string }> = {
     description:
       'Get in touch with The Cine Art to discuss wedding photography, pre-wedding shoots, events, portraits and film enquiries.',
   },
+  '/privacy-policy': {
+  title: 'Privacy Policy | The Cine Art',
+  description:
+    'Learn how The Cine Art collects, uses and protects personal information shared through our photography website.',
+},
   '/portfolio/weddings': {
     title: 'Wedding Photography Stories | The Cine Art',
     description:
@@ -100,6 +106,7 @@ const seoData: Record<string, { title: string; description: string }> = {
       'Explore bridal photography capturing wedding looks, details, emotions and beautiful bridal moments.',
   },
 }
+
 
 function getSeoDetails(pathname: string) {
   if (seoData[pathname]) {
@@ -155,13 +162,12 @@ function getSeoDetails(pathname: string) {
   }
 
   return {
-    title: 'The Cine Art | Photography & Cinematic Films',
+    title: '404 - Page Not Found | The Cine Art',
     description:
-      'Explore photography and cinematic storytelling by The Cine Art.',
+      'The page you are looking for does not exist or may have been moved. Visit The Cine Art homepage to explore our photography and cinematic films.',
   }
 }
 
-// Update page metadata whenever the route changes
 function SEOManager() {
   const { pathname } = useLocation()
 
@@ -188,22 +194,25 @@ function SEOManager() {
       element.setAttribute('content', content)
     }
 
+    const socialImage = `${window.location.origin}${import.meta.env.BASE_URL}og-image.png`
+
     updateMeta('name', 'description', description)
 
     updateMeta('property', 'og:type', 'website')
     updateMeta('property', 'og:site_name', 'The Cine Art')
     updateMeta('property', 'og:title', title)
     updateMeta('property', 'og:description', description)
-    updateMeta('property', 'og:image', '/tca-logo.jpg')
+    updateMeta('property', 'og:image', socialImage)
 
     updateMeta('name', 'twitter:card', 'summary_large_image')
     updateMeta('name', 'twitter:title', title)
     updateMeta('name', 'twitter:description', description)
-    updateMeta('name', 'twitter:image', '/tca-logo.jpg')
+    updateMeta('name', 'twitter:image', socialImage)
   }, [pathname])
 
   return null
 }
+
 
 function ScrollToTop() {
   const { pathname } = useLocation()
@@ -254,11 +263,14 @@ function App() {
   return (
     <main className="min-h-screen bg-[#182219] text-[#f5f2ed]">
       <SEOManager />
+        <CustomCursor />
       <ScrollToTop />
 
-      <Navbar />
+     <Navbar />
 
-      <Suspense fallback={<PageLoader />}>
+<FloatingWhatsApp />
+
+<Suspense fallback={<PageLoader />}>
         <Routes>
           <Route path="/" element={<HomePage />} />
           <Route path="/about" element={<AboutPage />} />
@@ -315,6 +327,8 @@ function App() {
             path="/portfolio/brides/:brideId"
             element={<BridesGalleryPage />}
           />
+          <Route path="*" element={<NotFoundPage />} />
+          <Route path="/privacy-policy" element={<PrivacyPolicyPage />} />
         </Routes>
       </Suspense>
     </main>

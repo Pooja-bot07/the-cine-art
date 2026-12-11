@@ -5,7 +5,7 @@ import { getCloudinaryImageUrl } from '../../utils/cloudinary'
 const weddingStories = [
   {
     id: 'bride_1',
-    title: 'BRIDE 01',
+    title: 'BRIDE',
     tagline: 'A Day to Remember',
     image:
       '/images/portfolio/Wedding/bride_1/SaveInta.com_556496336_17925051762134890_4080383972394412949_n.jpg',

@@ -5,7 +5,7 @@ import { getCloudinaryImageUrl } from '../../utils/cloudinary'
 const couples = [
   {
     id: 'ad',
-    name: 'A & D',
+    name: 'H & D',
     image:
       '/images/portfolio/Couple_wedd/A&D/SaveInta.com_652674170_17944410765134890_5780001372552124940_n.jpg',
     photos: 15,

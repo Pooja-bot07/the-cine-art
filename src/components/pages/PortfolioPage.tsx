@@ -3,7 +3,11 @@ import { Link } from 'react-router-dom'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { getCloudinaryImageUrl } from '../../utils/cloudinary'
-
+import {
+  WhatsAppIcon,
+  InstagramIcon,
+  GmailIcon,
+} from '../ui/BrandIcons'
 gsap.registerPlugin(ScrollTrigger)
 
 const categories = [
@@ -446,7 +450,7 @@ function PortfolioPage() {
       {/* Previous and Next Page Navigation */}
       <div
         ref={navigationRef}
-        className="mx-auto grid max-w-7xl grid-cols-2 gap-4 px-5 py-16 md:gap-6 md:px-8 md:py-20 lg:gap-10 lg:px-12 lg:py-24"
+        className="mx-auto grid max-w-7xl grid-cols-2 gap-4 px-5 pt-12 pb-3 md:gap-6 md:px-8 md:pt-16 md:pb-4 lg:gap-10 lg:px-12 lg:pt-20 lg:pb-5"
       >
         <Link
           to="/about"
@@ -489,61 +493,68 @@ function PortfolioPage() {
         </Link>
       </div>
 
-      {/* Footer */}
-      <footer className="border-t border-[#F5F2ED]/15 px-6 py-10 md:px-16 md:py-12 lg:px-24">
-  <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-6 text-center md:flex-row md:text-left">
+{/* COMPACT PREMIUM FOOTER */}
+<footer className="border-t border-[#C4B99F]/20 bg-[#182219] px-5 py-7 md:px-12 md:py-9">
+  <div className="mx-auto flex max-w-7xl flex-col items-center text-center">
 
-    <span className="font-['Cinzel_Decorative'] text-xs tracking-[0.2em] text-[#C4B99F]">
+    {/* BRAND */}
+    <h2 className="font-['Cinzel_Decorative'] text-lg tracking-[0.22em] text-[#C4B99F] md:text-xl">
       THE CINE ART
-    </span>
+    </h2>
+<div className="mt-5 flex items-center justify-center gap-7 md:gap-8">
 
-    <span className="text-[9px] tracking-[0.2em] text-[#F5F2ED]/40">
-      CAPTURING MOMENTS. CREATING MOTION.
-    </span>
+  <a
+    href="https://wa.me/919022727438"
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label="WhatsApp"
+    className="transition-all duration-300 hover:-translate-y-1 hover:scale-110"
+  >
+    <WhatsAppIcon size={28} />
+  </a>
 
-    <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-3 text-[9px] uppercase tracking-[0.15em] text-[#F5F2ED]/60 md:gap-x-6">
-      <Link to="/" className="transition-colors hover:text-[#C4B99F]">
-        Home
-      </Link>
+  <a
+    href="https://www.instagram.com/thecine_art_/"
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label="Instagram"
+    className="transition-all duration-300 hover:-translate-y-1 hover:scale-110"
+  >
+    <InstagramIcon size={28} />
+  </a>
 
-      <Link to="/about" className="transition-colors hover:text-[#C4B99F]">
-        About
-      </Link>
+  <a
+    href="mailto:gana2000mamid@gmail.com"
+    aria-label="Email"
+    className="transition-all duration-300 hover:-translate-y-1 hover:scale-110"
+  >
+    <GmailIcon size={30} />
+  </a>
 
-      <Link to="/portfolio" className="transition-colors hover:text-[#C4B99F]">
-        Portfolio
-      </Link>
+</div>
 
-      <Link to="/films" className="transition-colors hover:text-[#C4B99F]">
-        Films
-      </Link>
-
-      <Link to="/testimonials" className="transition-colors hover:text-[#C4B99F]">
-        Testimonials
-      </Link>
-
-      <Link to="/contact" className="transition-colors hover:text-[#C4B99F]">
-        Contact
-      </Link>
-    </div>
-  </div>
-
-  <div className="mx-auto mt-8 flex max-w-7xl flex-col items-center justify-center gap-3 border-t border-[#F5F2ED]/10 pt-6 text-center md:flex-row md:justify-between">
-
-    <p className="text-[9px] tracking-[0.15em] text-[#F5F2ED]/30">
-      TCA © 2026 — ALL RIGHTS RESERVED
-    </p>
-
-   <a
-  href="https://pooja-bot07.github.io/pooja-portfolio/"
-  target="_blank"
-  rel="noopener noreferrer"
-  aria-label="Visit Pooja's portfolio"
-  className="text-[10px] font-bold uppercase tracking-[0.16em] text-[#F5F2ED]/65 transition-colors duration-300 hover:text-[#C4B99F] md:text-[11px]"
+{/* PRIVACY POLICY */}
+<a
+  href={`${import.meta.env.BASE_URL}privacy-policy`}
+  className="mt-5 text-[9px] tracking-[0.18em] text-[#C4B99F]/70 transition-colors duration-300 hover:text-[#F5F2ED] md:text-[10px]"
 >
-  DESIGNED & DEVELOPED BY{' '}
-  <span className="font-extrabold text-[#C4B99F]">POOJA</span>
+  PRIVACY POLICY
 </a>
+
+{/* COPYRIGHT */}
+<p className="mt-4 text-[8px] tracking-[0.16em] text-[#F5F2ED]/40 md:text-[9px]">
+  TCA © 2026 — ALL RIGHTS RESERVED
+</p>
+
+    {/* DEVELOPER CREDIT */}
+    <a
+      href="https://pooja-bot07.github.io/pooja-portfolio/"
+      target="_blank"
+      rel="noopener noreferrer"
+      className="mt-3 text-[9px] font-semibold tracking-[0.13em] text-[#C4B99F]/75 transition-colors duration-300 hover:text-[#F5F2ED] md:text-[10px]"
+    >
+      DESIGNED &amp; DEVELOPED BY POOJA
+    </a>
 
   </div>
 </footer>
